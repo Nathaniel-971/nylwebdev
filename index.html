@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Institute of Board | Portal</title>
-    <meta name="description" content="Apply to the Institute of Board (IFB). Rigorous, fee-free education in Mathematics and Web Development. Applications close 17 January 2027.">
+    <title>Institute of Board (IFB) | An Independent Online Educational Institution</title>
+    <meta name="description" content="Institute of Board (IFB) is an independent online educational institution offering structured online learning, Mathematics programmes, NSC-aligned academic support, tutoring, and official publications.">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 L92 85 H8 L50 10 Z' fill='%237A1F2B'/%3E%3Cpath d='M50 32 L77 78 H23 L50 32 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -13,142 +13,574 @@
     <style>
     /* ================= VARIABLES ================= */
     :root {
-        --white: #FFF; --black: #111; --gray: #A1A1AA; --silver: #333;
-        --maroon: #7A1F2B; --maroon-hover: #5A1620; 
-        --dark-bg: #111111; --dark-card: #1F1F1F;
+        --white: #FFF;
+        --black: #111;
+        --gray: #A1A1AA;
+        --silver: #2A2A2E;
+        --maroon: #7A1F2B;
+        --maroon-hover: #5A1620;
+        --dark-bg: #111111;
+        --dark-card: #1A1A1D;
+        --surface-alt: #0B0B0C;
     }
+
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
-    body { font-family: 'Inter', sans-serif; background: var(--dark-bg); color: var(--white); line-height: 1.6; overflow-x: hidden; position: relative; width: 100%; max-width: 100vw; }
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--dark-bg);
+        color: var(--white);
+        line-height: 1.65;
+        overflow-x: hidden;
+        position: relative;
+        width: 100%;
+        max-width: 100vw;
+    }
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
+    img { max-width: 100%; display: block; }
 
     /* ================= GLOBAL BUTTONS ================= */
-    button { font-family: 'Inter', sans-serif; border: none; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 4px; font-weight: 700; outline: none; }
-    button:active { transform: scale(0.98); }
-    .btn-primary { background: var(--maroon); color: var(--white); padding: 16px 32px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 0; }
+    button, .btn-primary, .btn-secondary {
+        font-family: 'Inter', sans-serif;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 700;
+        outline: none;
+        text-align: center;
+    }
+    button:active, .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+
+    .btn-primary {
+        background: var(--maroon);
+        color: var(--white);
+        padding: 15px 28px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        border-radius: 0;
+    }
     .btn-primary:hover { background: var(--maroon-hover); }
-    .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); padding: 14px 30px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 0; }
-    .btn-secondary:hover { background: var(--white); color: var(--black); }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--white);
+        border: 1.5px solid rgba(255, 255, 255, 0.75);
+        padding: 13px 26px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        border-radius: 0;
+    }
+    .btn-secondary:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+
+    /* ================= SHARED SECTION LAYOUT ================= */
+    .section-block { padding: 92px 48px; width: 100%; border-top: 1px solid var(--silver); }
+    .section-dark { background: var(--dark-bg); }
+    .section-alt { background: var(--surface-alt); }
+    .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+    .container-narrow { max-width: 920px; margin: 0 auto; width: 100%; }
+
+    .section-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        color: #E06C7A;
+        margin-bottom: 12px;
+    }
+    .section-title {
+        font-size: clamp(30px, 4.5vw, 48px);
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 1.08;
+        letter-spacing: -0.5px;
+        margin-bottom: 18px;
+    }
+    .section-title span { color: var(--maroon); }
+    .section-lead {
+        font-size: 16px;
+        color: var(--gray);
+        max-width: 740px;
+        margin-bottom: 40px;
+    }
+
+    .card-surface {
+        background: var(--dark-card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 28px;
+    }
+    .card-accent-left { border-left: 4px solid var(--maroon); }
+    .card-accent-top { border-top: 4px solid var(--maroon); }
 
     /* ================= COOKIE BANNER ================= */
-    .cookie-banner { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(17, 17, 17, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--silver); padding: 20px 48px; z-index: 10000; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; transform: translateY(100%); transition: transform 0.4s ease; }
+    .cookie-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(17, 17, 17, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--silver);
+        padding: 18px 48px;
+        z-index: 10000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+    }
     .cookie-banner.show { transform: translateY(0); }
-    .cookie-text { font-size: 13px; color: var(--gray); max-width: 700px; }
-    .cookie-btns { display: flex; gap: 10px; }
-    .btn-cookie { padding: 10px 20px; font-size: 12px; }
+    .cookie-text { font-size: 13px; color: var(--gray); max-width: 720px; }
+    .cookie-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-cookie { padding: 10px 18px; font-size: 12px; }
 
     /* ================= ANNOUNCEMENT POPUP MODAL ================= */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 10001; display: none; justify-content: center; align-items: center; padding: 24px; }
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 10001;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+    }
     .modal-overlay.active { display: flex; }
-    .modal-content { background: rgba(31, 31, 31, 0.95); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); padding: 40px; max-width: 500px; width: 100%; border-top: 6px solid var(--maroon); text-align: center; position: relative; }
-    .modal-content h2 { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 16px; }
-    .modal-content p { font-size: 15px; color: var(--gray); margin-bottom: 24px; line-height: 1.7; }
-    .modal-content .close-modal { position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--gray); cursor: pointer; }
+    .modal-content {
+        background: rgba(26, 26, 29, 0.98);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 5px solid var(--maroon);
+        padding: 40px 32px;
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        position: relative;
+    }
+    .modal-content h2 { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 14px; }
+    .modal-content p { font-size: 14px; color: var(--gray); margin-bottom: 24px; line-height: 1.7; }
+    .modal-content .close-modal {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: transparent;
+        color: var(--gray);
+        padding: 6px;
+    }
     .modal-content .close-modal:hover { color: var(--white); }
 
     /* ================= HEADER & HAMBURGER ================= */
-    .header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
-    .header.scrolled { background: var(--black); box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 18px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.3s ease, border-color 0.3s ease;
+        border-bottom: 1px solid transparent;
+    }
+    .header.scrolled {
+        background: rgba(17, 17, 17, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom-color: var(--silver);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
     .brand { display: flex; align-items: center; gap: 12px; z-index: 1001; }
-    .brand-logo { width: 40px; height: 40px; background: var(--white); color: var(--maroon); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; flex-shrink: 0; }
-    .brand-text { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; }
+    .brand-logo {
+        width: 38px;
+        height: 38px;
+        background: var(--white);
+        color: var(--maroon);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        font-weight: 900;
+        flex-shrink: 0;
+    }
+    .brand-text { font-size: 18px; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; }
 
-    .hamburger { display: flex; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1002; background: transparent; padding: 5px; border: none; margin-left: auto; }
-    .hamburger span { display: block; width: 35px; height: 3px; background: var(--white); transition: 0.3s; border-radius: 2px; }
-    .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        z-index: 1002;
+        background: transparent;
+        padding: 6px;
+        margin-left: auto;
+    }
+    .hamburger span {
+        display: block;
+        width: 32px;
+        height: 2.5px;
+        background: var(--white);
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
     .hamburger.active span:nth-child(2) { opacity: 0; }
-    .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    .hamburger.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
 
-    /* GLASS UI MENU */
-    .mobile-menu { position: fixed; inset: 0; width: 100%; height: 100vh; background: rgba(17, 17, 17, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 30px; opacity: 0; pointer-events: none; transition: 0.4s ease; }
+    /* GLASS OVERLAY MENU */
+    .mobile-menu {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(17, 17, 17, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        padding: 80px 24px;
+        overflow-y: auto;
+    }
     .mobile-menu.active { opacity: 1; pointer-events: auto; }
-    .mobile-menu a { font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: var(--white); transition: 0.2s; text-align: center; }
-    .mobile-menu a:hover { color: var(--maroon); }
+    .mobile-menu nav { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .mobile-menu a {
+        font-size: 22px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--white);
+        transition: color 0.2s ease;
+        text-align: center;
+    }
+    .mobile-menu a:hover { color: #E06C7A; }
 
     /* ================= HERO ================= */
-    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 48px 80px; background: linear-gradient(135deg, rgba(17,17,17,0.9) 0%, rgba(17,17,17,0.7) 100%), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop') center/cover; width: 100%; }
-    .hero-content { max-width: 1400px; margin: 0 auto; width: 100%; }
-    .hero-text { max-width: 800px; width: 100%; }
-    .hero-text h1 { font-size: clamp(40px, 8vw, 90px); font-weight: 900; line-height: 1.05; text-transform: uppercase; margin-bottom: 24px; letter-spacing: -1px; word-wrap: break-word; }
+    .hero {
+        position: relative;
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+        padding: 130px 48px 84px;
+        background:
+            linear-gradient(125deg, rgba(17, 17, 17, 0.94) 0%, rgba(17, 17, 17, 0.78) 55%, rgba(122, 31, 43, 0.28) 100%),
+            url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1600&auto=format&fit=crop') center/cover;
+        width: 100%;
+        border-top: none;
+    }
+    .hero-content { max-width: 1200px; margin: 0 auto; width: 100%; }
+    .hero-text { max-width: 820px; }
+    .hero-institution-label {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #F3B6BE;
+        margin-bottom: 14px;
+    }
+    .hero-text h1 {
+        font-size: clamp(38px, 6.8vw, 76px);
+        font-weight: 900;
+        line-height: 1.04;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+        letter-spacing: -1px;
+    }
     .hero-text h1 span { color: var(--maroon); }
-    .hero-text p { font-size: 18px; color: var(--gray); max-width: 500px; margin-bottom: 40px; }
-    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; width: 100%; }
+    .hero-text p {
+        font-size: 18px;
+        color: #E4E4E7;
+        max-width: 660px;
+        margin-bottom: 34px;
+    }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ================= ABOUT & ONLINE LEARNING ================= */
+    .about-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 36px; align-items: start; }
+    .about-quote {
+        background: var(--dark-card);
+        border-left: 4px solid var(--maroon);
+        padding: 24px 26px;
+        font-size: 16px;
+        color: #F4F4F5;
+        margin-bottom: 24px;
+    }
+    .pillars-list { display: flex; flex-direction: column; gap: 16px; }
+    .pillar-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: var(--dark-card);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 18px 20px;
+    }
+    .pillar-item i { color: #E06C7A; flex-shrink: 0; margin-top: 2px; }
+    .pillar-item strong { display: block; font-size: 15px; margin-bottom: 2px; }
+    .pillar-item span { font-size: 14px; color: var(--gray); }
+
+    .online-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+    .online-media {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--dark-card);
+        overflow: hidden;
+    }
+    .online-media img {
+        width: 100%;
+        height: 360px;
+        object-fit: cover;
+    }
+    .online-media-caption {
+        padding: 14px 18px;
+        font-size: 12px;
+        color: var(--gray);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .online-features { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .online-feature-card {
+        background: var(--dark-card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 22px;
+    }
+    .online-feature-card .icon-box {
+        width: 40px;
+        height: 40px;
+        background: rgba(122, 31, 43, 0.25);
+        border: 1px solid var(--maroon);
+        color: #F3B6BE;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+    }
+    .online-feature-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .online-feature-card p { font-size: 14px; color: var(--gray); }
+
+    /* ================= PROGRAMMES ================= */
+    .programme-row {
+        display: flex;
+        border-top: 1px solid var(--silver);
+        padding: 36px 0;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+    .programme-row:last-child { border-bottom: 1px solid var(--silver); }
+    .programme-num { font-size: 24px; font-weight: 900; color: var(--maroon); width: 64px; flex-shrink: 0; }
+    .programme-info { flex: 1; min-width: 260px; }
+    .programme-info h3 { font-size: clamp(22px, 3.2vw, 30px); font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+    .programme-info p { color: var(--gray); font-size: 15px; max-width: 640px; }
+    .programme-action { flex-shrink: 0; }
+
+    /* ================= SUPPORT, TUTORING, WHY & PUBLICATIONS ================= */
+    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .three-col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    .feature-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .feature-card p { font-size: 14px; color: var(--gray); margin-bottom: 14px; }
+    .feature-card p:last-child { margin-bottom: 0; }
+
+    .why-split { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 44px; align-items: center; }
+    .why-list { display: flex; flex-direction: column; gap: 28px; }
+    .why-item { display: flex; gap: 18px; align-items: flex-start; }
+    .why-icon {
+        width: 52px;
+        height: 52px;
+        background: var(--maroon);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .why-item h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; text-transform: uppercase; }
+    .why-item p { font-size: 14px; color: var(--gray); }
+    .why-image {
+        background: url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=1000&auto=format&fit=crop') center/cover;
+        min-height: 420px;
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= ADMISSIONS & DISTINCTION TABLE ================= */
+    .admissions-banner {
+        background: linear-gradient(135deg, var(--maroon) 0%, #4E1119 100%);
+        padding: 40px 36px;
+        margin-bottom: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .admissions-banner h3 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
+    .admissions-banner p { font-size: 15px; color: rgba(255, 255, 255, 0.9); max-width: 780px; margin-bottom: 24px; }
+
+    .distinction-table-wrap { width: 100%; overflow-x: auto; background: var(--dark-card); border: 1px solid rgba(255, 255, 255, 0.1); }
+    table.distinction-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 540px; }
+    table.distinction-table th,
+    table.distinction-table td { padding: 16px 20px; border-bottom: 1px solid var(--silver); font-size: 14px; }
+    table.distinction-table th {
+        background: rgba(122, 31, 43, 0.25);
+        color: var(--white);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 0.8px;
+    }
+    table.distinction-table td { color: var(--gray); }
+    table.distinction-table td:first-child { color: var(--white); font-weight: 700; }
+    table.distinction-table tr:last-child td { border-bottom: none; }
+
+    /* ================= WHATSAPP COMMUNITY ================= */
+    .whatsapp-box {
+        background: var(--dark-card);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 4px solid #25D366;
+        padding: 36px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 32px;
+        align-items: center;
+    }
+    .whatsapp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #86EFAC;
+        background: rgba(37, 211, 102, 0.12);
+        border: 1px solid rgba(37, 211, 102, 0.35);
+        padding: 6px 12px;
+        margin-bottom: 14px;
+    }
+    .whatsapp-quote {
+        font-size: 16px;
+        color: #F4F4F5;
+        border-left: 3px solid var(--maroon);
+        padding-left: 18px;
+        margin: 14px 0 18px;
+    }
+    .whatsapp-side {
+        background: rgba(17, 17, 17, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 24px;
+    }
+    .whatsapp-note { font-size: 13px; color: var(--gray); margin-top: 14px; }
 
     /* ================= BULLETIN ================= */
-    .bulletin-section { padding: 80px 48px; background: var(--black); width: 100%; border-bottom: 1px solid var(--silver); }
-    .bulletin-container { max-width: 1200px; margin: 0 auto; }
-    .bulletin-container h2 { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 30px; display: flex; align-items: center; gap: 12px; }
-    .bulletin-container h2 i { color: var(--maroon); }
     .bulletin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .bulletin-card { background: rgba(31, 31, 31, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-left: 4px solid var(--maroon); padding: 24px; }
     .bulletin-card h4 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
     .bulletin-card p { font-size: 14px; color: var(--gray); }
 
-    /* ================= PROGRAMMES ================= */
-    .programmes-section { padding: 100px 48px; background: var(--dark-bg); width: 100%; }
-    .programmes-container { max-width: 1200px; margin: 0 auto; width: 100%; }
-    .programmes-container h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 900; text-transform: uppercase; margin-bottom: 60px; word-wrap: break-word; }
-    .programmes-container h2 span { color: var(--maroon); }
-    
-    .programme-row { display: flex; border-top: 1px solid var(--silver); padding: 40px 0; align-items: center; transition: 0.3s; width: 100%; flex-wrap: wrap; gap: 20px; }
-    .programme-row:hover { background: rgba(255,255,255,0.02); }
-    .programme-num { font-size: 24px; font-weight: 900; color: var(--maroon); width: 80px; flex-shrink: 0; }
-    .programme-info { flex: 1; min-width: 250px; }
-    .programme-info h3 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; text-transform: uppercase; margin-bottom: 12px; }
-    .programme-info p { color: var(--gray); font-size: 16px; max-width: 600px; }
-    .programme-action { width: 250px; text-align: right; flex-shrink: 0; }
+    /* ================= STUDENT PORTAL & FAQ ================= */
+    .portal-box {
+        background: var(--dark-card);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-left: 4px solid var(--maroon);
+        padding: 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+    details.faq-item {
+        background: var(--dark-card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 18px 22px;
+    }
+    details.faq-item summary {
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item p { margin-top: 12px; font-size: 14px; color: var(--gray); }
 
-    /* ================= WHY US ================= */
-    .why-section { padding: 100px 48px; background: var(--black); display: flex; justify-content: center; width: 100%; }
-    .why-container { max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-    .why-text h2 { font-size: clamp(36px, 5vw, 56px); font-weight: 900; text-transform: uppercase; line-height: 1; margin-bottom: 40px; }
-    .why-text h2 span { color: var(--maroon); }
-    .why-list { display: flex; flex-direction: column; gap: 40px; }
-    .why-item { display: flex; gap: 20px; align-items: flex-start; }
-    .why-icon { width: 60px; height: 60px; background: var(--maroon); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .why-item h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; }
-    .why-item p { font-size: 15px; color: var(--gray); }
-    .why-image { background: url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=1000&auto=format&fit=crop') center/cover; height: 500px; width: 100%; border-radius: 4px; }
-
-    /* ================= ASSESSMENT ================= */
-    .assessment-section { padding: 100px 48px; background: var(--maroon); display: flex; justify-content: center; text-align: center; width: 100%; }
-    .assessment-container { max-width: 800px; width: 100%; }
-    .assessment-container h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 900; text-transform: uppercase; margin-bottom: 20px; }
-    .assessment-container p { font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 40px; }
-
-    /* ================= POLICY SECTIONS ================= */
-    .policy-section { padding: 80px 48px; background: var(--dark-bg); border-top: 1px solid var(--silver); }
-    .policy-container { max-width: 900px; margin: 0 auto; }
-    .policy-container h2 { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 24px; color: var(--maroon); }
-    .policy-container p { font-size: 14px; color: var(--gray); margin-bottom: 16px; line-height: 1.8; }
-
-    /* ================= FOOTER ================= */
-    .footer { background: #000; padding: 80px 48px 40px; border-top: 1px solid var(--silver); width: 100%; }
-    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 60px; width: 100%; }
-    .footer h2 { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; }
-    .footer p { font-size: 14px; color: var(--gray); max-width: 400px; }
-    .footer .legal { font-size: 12px; border-left: 3px solid var(--maroon); padding-left: 12px; margin-top: 24px; color: #888; }
-    .footer-links { display: flex; flex-direction: column; gap: 15px; }
-    .footer-links a { color: var(--gray); font-size: 14px; display: flex; align-items: center; gap: 10px; transition: 0.2s; }
+    /* ================= CONTACT & FOOTER ================= */
+    .footer {
+        background: #060607;
+        padding: 72px 48px 44px;
+        border-top: 1px solid var(--silver);
+        width: 100%;
+    }
+    .footer-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 48px;
+        width: 100%;
+    }
+    .footer h2 { font-size: 26px; font-weight: 900; text-transform: uppercase; margin-bottom: 14px; }
+    .footer p { font-size: 14px; color: var(--gray); max-width: 480px; }
+    .footer .legal {
+        font-size: 12px;
+        border-left: 3px solid var(--maroon);
+        padding-left: 12px;
+        margin-top: 22px;
+        color: #9CA3AF;
+        max-width: 520px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 14px; }
+    .footer-links a {
+        color: var(--gray);
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: color 0.2s ease;
+    }
     .footer-links a:hover { color: var(--white); }
-    .footer-links a i { color: var(--maroon); width: 20px; height: 20px; } 
+    .footer-links a i { color: #E06C7A; width: 19px; height: 19px; flex-shrink: 0; }
 
     /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+        .about-grid,
+        .online-layout,
+        .two-col-grid,
+        .three-col-grid,
+        .why-split,
+        .whatsapp-box,
+        .bulletin-grid { grid-template-columns: 1fr; }
+        .online-features { grid-template-columns: 1fr; }
+        .why-image { min-height: 280px; }
+    }
+
     @media (max-width: 900px) {
         .header { padding: 16px 24px; }
-        .hero { padding: 100px 24px 60px; }
-        .hero-text h1 { font-size: 48px; }
+        .hero { padding: 108px 24px 64px; }
+        .section-block { padding: 64px 24px; }
         .hero-buttons { flex-direction: column; }
         .btn-primary, .btn-secondary { width: 100%; }
-        .bulletin-section, .programmes-section, .why-section, .assessment-section, .policy-section { padding: 60px 24px; }
-        .bulletin-grid { grid-template-columns: 1fr; }
-        .why-container { grid-template-columns: 1fr; }
-        .why-image { height: 300px; }
         .programme-row { flex-direction: column; align-items: flex-start; }
-        .programme-action { width: 100%; text-align: left; }
-        .footer { padding: 60px 24px 30px; }
-        .footer-grid { grid-template-columns: 1fr; }
+        .programme-action { width: 100%; }
+        .programme-action .btn-primary { width: 100%; }
+        .footer { padding: 56px 24px 32px; }
+        .footer-grid { grid-template-columns: 1fr; gap: 36px; }
         .cookie-banner { padding: 16px 24px; flex-direction: column; align-items: flex-start; }
     }
     </style>
@@ -156,184 +588,473 @@
 <body>
 
 <!-- ANNOUNCEMENT POPUP MODAL -->
-<div class="modal-overlay active" id="announcementModal">
+<div class="modal-overlay active" id="announcementModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-        <button class="close-modal" onclick="document.getElementById('announcementModal').classList.remove('active')"><i data-lucide="x"></i></button>
-        <i data-lucide="megaphone" style="width:48px;height:48px;color:var(--maroon);margin:0 auto 16px;"></i>
-        <h2>Applications Open</h2>
-        <p>Applications for the 2027 academic year are officially open. The portal will close on <strong>17 January 2027</strong>. Late applications will not be accepted.</p>
-        <a href="apply.html" class="btn-primary" style="width: 100%; display: block;">Apply Now</a>
+        <button type="button" class="close-modal" aria-label="Close announcement" onclick="document.getElementById('announcementModal').classList.remove('active')">
+            <i data-lucide="x"></i>
+        </button>
+        <i data-lucide="megaphone" style="width:44px;height:44px;color:var(--maroon);margin:0 auto 14px;"></i>
+        <h2 id="modalTitle">2027 Online Admissions Open</h2>
+        <p>Applications for the 2027 academic year at Institute of Board (IFB) are open online. The application portal closes on <strong>17 January 2027</strong>. Late applications will not be accepted.</p>
+        <a href="apply.html" class="btn-primary" style="width: 100%;">Apply Now</a>
     </div>
 </div>
 
 <!-- COOKIE BANNER -->
-<div class="cookie-banner" id="cookieBanner">
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie and storage consent">
     <div class="cookie-text">
-        We use cookies and local storage to keep you logged in and ensure the IFB portal functions correctly. By continuing, you consent to our use of cookies in accordance with POPIA and GDPR.
+        We use cookies and local storage to keep you signed in and ensure the IFB online portal works reliably. By continuing, you consent to our use of cookies and browser storage in accordance with POPIA and GDPR.
     </div>
     <div class="cookie-btns">
-        <button class="btn-primary btn-cookie" onclick="acceptCookies()">Accept</button>
-        <a href="#privacy" class="btn-secondary btn-cookie" style="border-color: var(--gray); color: var(--gray);">Privacy Policy</a>
+        <button type="button" class="btn-primary btn-cookie" onclick="acceptCookies()">Accept</button>
+        <a href="#footer" class="btn-secondary btn-cookie" style="border-color: var(--gray); color: var(--gray);">Privacy & Terms</a>
     </div>
 </div>
 
-<!-- HEADER -->
+<!-- 1. HEADER AND NAVIGATION -->
 <header class="header" id="mainHeader">
     <a href="index.html" class="brand">
-        <div class="brand-logo">∆</div>
-        <div class="brand-text">IFB ACADEMY</div>
+        <div class="brand-logo" aria-hidden="true">∆</div>
+        <div class="brand-text">INSTITUTE OF BOARD</div>
     </a>
-    <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+    <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMenu()">
         <span></span><span></span><span></span>
     </button>
 </header>
 
-<!-- MENU -->
-<div class="mobile-menu" id="mobileMenu">
-    <div id="publicMenuLinks">
-        <a href="#bulletin" onclick="toggleMenu()">Bulletin</a>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav id="publicMenuLinks" aria-label="Primary navigation">
+        <a href="#about" onclick="toggleMenu()">About IFB</a>
+        <a href="#online-learning" onclick="toggleMenu()">Online Learning</a>
         <a href="#programmes" onclick="toggleMenu()">Programmes</a>
-        <a href="#why" onclick="toggleMenu()">About</a>
-        <a href="apply.html" onclick="toggleMenu()">Apply</a>
-        <a href="#terms" onclick="toggleMenu()">Terms</a>
-    </div>
-    <div id="privateMenuLinks" style="display: none; text-align: center;">
-        <a href="dashboard.html">My Dashboard</a>
-        <a href="resources.html">Resources</a>
-        <a href="settings.html">Settings</a>
+        <a href="#nsc-support" onclick="toggleMenu()">NSC Support</a>
+        <a href="#tutoring" onclick="toggleMenu()">Tutoring</a>
+        <a href="#publications" onclick="toggleMenu()">Publications</a>
+        <a href="#admissions" onclick="toggleMenu()">Admissions</a>
+        <a href="#community" onclick="toggleMenu()">WhatsApp Group</a>
+        <a href="#bulletin" onclick="toggleMenu()">Bulletin</a>
+        <a href="#portal" onclick="toggleMenu()">Student Portal</a>
+        <a href="#faq" onclick="toggleMenu()">FAQ</a>
+        <a href="#footer" onclick="toggleMenu()">Contact</a>
+    </nav>
+    <nav id="privateMenuLinks" aria-label="Student navigation" style="display: none;">
+        <a href="dashboard.html" onclick="toggleMenu()">My Dashboard</a>
+        <a href="resources.html" onclick="toggleMenu()">Resources</a>
+        <a href="settings.html" onclick="toggleMenu()">Settings</a>
+        <a href="#community" onclick="toggleMenu()">WhatsApp Group</a>
         <a href="#" onclick="logout(); toggleMenu();">Logout</a>
-    </div>
+    </nav>
 </div>
 
 <main>
-    <!-- HERO -->
-    <section class="hero">
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="top">
         <div class="hero-content">
             <div class="hero-text">
+                <div class="hero-institution-label">INSTITUTE OF BOARD (IFB) &bull; AN INDEPENDENT ONLINE EDUCATIONAL INSTITUTION</div>
                 <h1>Kickstart Your <br><span>Academic</span> Journey</h1>
-                <p>Join a rigorous, international standard academy. Fee-free education in Mathematics and Web Development. We build problem-solvers, not just students.</p>
+                <p>IFB provides online educational programmes and academic support, with a focus on Mathematics. Through structured learning resources, academic guidance and digital communication, learners can access educational support remotely.</p>
                 <div class="hero-buttons">
                     <a href="apply.html" id="heroMainBtn" class="btn-primary">Apply Now</a>
-                    <button class="btn-secondary" onclick="document.getElementById('programmes').scrollIntoView()">Learn More</button>
+                    <a href="#online-learning" class="btn-secondary">How Online Learning Works</a>
+                    <a href="#community" class="btn-secondary">Join WhatsApp Group</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- BULLETIN -->
-    <section class="bulletin-section" id="bulletin">
-        <div class="bulletin-container">
-            <h2><i data-lucide="bell-ring"></i> Bulletin Board</h2>
-            <div class="bulletin-grid">
-                <div class="bulletin-card">
-                    <h4>2027 Applications Open</h4>
-                    <p>Applications for the 2027 academic year are officially open. The portal will close on <strong>17 January 2027</strong>. Late applications will not be accepted.</p>
+    <!-- 3. ABOUT THE INSTITUTE OF BOARD -->
+    <section class="section-block section-dark" id="about">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="building-2" style="width:16px;height:16px;"></i> About the Institute of Board</div>
+            <h2 class="section-title">An Independent <span>Online</span> Institution</h2>
+            <p class="section-lead">Institute of Board (IFB) is built for remote learners seeking structured academic preparation, clear explanations, and digital access to educational tools.</p>
+
+            <div class="about-grid">
+                <div>
+                    <blockquote class="about-quote">
+                        &ldquo;IFB provides online educational programmes and academic support, with a focus on Mathematics. Through structured learning resources, academic guidance and digital communication, learners can access educational support remotely.&rdquo;
+                    </blockquote>
+                    <p style="color: var(--gray); font-size: 15px;">
+                        IFB operates as an online platform without physical campuses or walk-in lecture halls. Our curriculum and study materials are independently created to build analytical reasoning, disciplined problem-solving, and practical technical fluency from anywhere with internet access.
+                    </p>
                 </div>
-                <div class="bulletin-card">
-                    <h4>AE Paper Date Announced</h4>
-                    <p>The Admissions Examination (AE) will be written on <strong>21 January 2027</strong>. Registered applicants will see their unique exam codes on their dashboard.</p>
+
+                <div class="pillars-list">
+                    <div class="pillar-item">
+                        <i data-lucide="laptop" style="width:20px;height:20px;"></i>
+                        <div>
+                            <strong>Online Delivery</strong>
+                            <span>IFB operates online so learners can participate remotely without physical attendance.</span>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <i data-lucide="layers" style="width:20px;height:20px;"></i>
+                        <div>
+                            <strong>Independently Developed Programmes</strong>
+                            <span>Educational programmes, assessments, and study materials are independently developed by IFB.</span>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <i data-lucide="wifi" style="width:20px;height:20px;"></i>
+                        <div>
+                            <strong>Digital Access &amp; Communication</strong>
+                            <span>Learners access learning resources, portal tools, and institutional updates digitally.</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PROGRAMMES -->
-    <section class="programmes-section" id="programmes">
-        <div class="programmes-container">
-            <h2>Explore Our <span>Programmes</span></h2>
+    <!-- 4. ONLINE LEARNING AT IFB -->
+    <section class="section-block section-alt" id="online-learning">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="globe" style="width:16px;height:16px;"></i> Online Learning at IFB</div>
+            <h2 class="section-title">Education Without <span>Physical</span> Boundaries</h2>
+            <p class="section-lead">IFB delivers its educational offerings through digital platforms, allowing learners to access academic information and learning support online.</p>
+
+            <div class="online-layout">
+                <div class="online-media">
+                    <img src="https://images.openai.com/static-rsc-4/S6m7TFFzczYdt74lAHymu5K4pMlmCec3dSFOUv3Ga2HXyU8wSXE6pwU8LZIAby1KUWbAUv7RuUla2vpPtkfRSsviWElpJxfjYKU-irRl0CGiry2vM-qWrpvjzGQv8Nav2TcqIN6US8bg7v8J-_vdWm0Qvyz82XdjYqwDPfHX6JvPX_-QqjUesOogUnVLdAAo?purpose=fullsize" alt="Online mathematics learning and digital study support">
+                    <div class="online-media-caption">Remote study and digital learning support accessible across devices.</div>
+                </div>
+
+                <div class="online-features">
+                    <div class="online-feature-card">
+                        <div class="icon-box"><i data-lucide="monitor-smartphone" style="width:20px;height:20px;"></i></div>
+                        <h3>Online access</h3>
+                        <p>Access institutional information and learning resources digitally.</p>
+                    </div>
+                    <div class="online-feature-card">
+                        <div class="icon-box"><i data-lucide="book-open" style="width:20px;height:20px;"></i></div>
+                        <h3>Learning resources</h3>
+                        <p>Access course materials and academic documents.</p>
+                    </div>
+                    <div class="online-feature-card">
+                        <div class="icon-box"><i data-lucide="message-square" style="width:20px;height:20px;"></i></div>
+                        <h3>Communication</h3>
+                        <p>Connect through official digital communication channels.</p>
+                    </div>
+                    <div class="online-feature-card">
+                        <div class="icon-box"><i data-lucide="compass" style="width:20px;height:20px;"></i></div>
+                        <h3>Academic support</h3>
+                        <p>Receive guidance and assistance with learning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ACADEMIC PROGRAMMES: MATHEMATICS -->
+    <section class="section-block section-dark" id="programmes">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="sigma" style="width:16px;height:16px;"></i> Academic Programmes: Mathematics</div>
+            <h2 class="section-title">Structured <span>Online</span> Programmes</h2>
+            <p class="section-lead">Our flagship focus is Mathematics, complemented by foundational back-end web development. Learners may apply for one programme per application cycle.</p>
+
             <div class="programme-row">
                 <div class="programme-num">01</div>
-                <div class="programme-info"><h3>IFB— Mathematics</h3><p>Advanced Algebra, Calculus, Trigonometry, 3D Surfaces, and Geometry. Rigorous, university-level preparation.</p></div>
-                <div class="programme-action"><a href="apply.html?course=MAT" class="btn-primary dynamic-apply-btn">Apply Now</a></div>
+                <div class="programme-info">
+                    <h3>IFB — Mathematics</h3>
+                    <p>Core online programme covering Algebra, Calculus, Trigonometry, 3D Surfaces, and Geometry. Designed to build deep conceptual mastery and rigorous problem-solving skills remotely.</p>
+                </div>
+                <div class="programme-action">
+                    <a href="apply.html?course=MAT" class="btn-primary dynamic-apply-btn">Apply Now</a>
+                </div>
             </div>
+
             <div class="programme-row">
                 <div class="programme-num">02</div>
-                <div class="programme-info"><h3>IFB— Web Development</h3><p>Basic back-end web development. Focuses on logic, database architecture, and server-side application.</p></div>
-                <div class="programme-action"><a href="apply.html?course=WEB" class="btn-primary dynamic-apply-btn">Apply Now</a></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WHY US -->
-    <section class="why-section" id="why">
-        <div class="why-container">
-            <div class="why-text">
-                <h2>Why <span>Choose</span> IFB?</h2>
-                <div class="why-list">
-                    <div class="why-item">
-                        <div class="why-icon"><i data-lucide="globe"></i></div>
-                        <div><h3>International Standard</h3><p>Our curriculum pushes you into Level 4 (Proof & Challenge) cognitive reasoning, matching the rigor of global university preparation.</p></div>
-                    </div>
-                    <div class="why-item">
-                        <div class="why-icon"><i data-lucide="heart-handshake"></i></div>
-                        <div><h3>Entirely Fee-Free</h3><p>We believe world-class education should not be gatekept by wealth. We operate on voluntary support to keep tuition at R0.00.</p></div>
-                    </div>
-                    <div class="why-item">
-                        <div class="why-icon"><i data-lucide="briefcase"></i></div>
-                        <div><h3>Real Skills Portfolio</h3><p>You leave with a portfolio of skills, not just a piece of paper. From complex 3D surfaces to back-end web development.</p></div>
-                    </div>
+                <div class="programme-info">
+                    <h3>IFB — Web Development</h3>
+                    <p>Online programme focused on back-end fundamentals, logical structuring, database architecture, and server-side application workflows.</p>
                 </div>
-            </div>
-            <div class="why-image"></div>
-        </div>
-    </section>
-
-    <!-- ASSESSMENT -->
-    <section class="assessment-section" id="apply">
-        <div class="assessment-container">
-            <h2>The Admissions Examination</h2>
-            <p>To ensure our students are ready for the rigor of IFB, every applicant must write the AE Paper. It is a 100-mark examination covering high school mathematics. You may select one programme per application cycle.</p>
-            <a href="apply.html" id="assessmentMainBtn" class="btn-secondary" style="border-color: var(--white); color: var(--white);">Apply for the AE Paper</a>
-        </div>
-    </section>
-
-    <!-- TERMS -->
-    <section class="policy-section" id="terms">
-        <div class="policy-container">
-            <h2>Terms & Conditions</h2>
-            <p><strong>1. Non-Accreditation:</strong> The Institute of Board (IFB) is strictly a tutorial and skills academy. The IFB Certificate is NOT accredited by DHET, Umalusi, or SAQA. It carries no NQF credits and is not a substitute for a formal school-leaving certificate or university degree.</p>
-            <p><strong>2. Course Selection:</strong> Students may only select ONE programme per application cycle. If a student fails the AE Paper for their chosen programme, they may apply for the AE Paper of the alternative programme in the next cycle.</p>
-            <p><strong>3. Academic Integrity:</strong> Any form of cheating, plagiarism, impersonation, or tampering with the portal will result in immediate disqualification and potential legal action.</p>
-            <p><strong>4. Intellectual Property:</strong> All curriculum content, exam papers, and answer books remain the property of the Institute of Board.</p>
-        </div>
-    </section>
-
-    <!-- PRIVACY -->
-    <section class="policy-section" id="privacy" style="background: var(--black);">
-        <div class="policy-container">
-            <h2>Privacy Policy & Copyright</h2>
-            <p><strong>POPIA & GDPR Compliance:</strong> We collect your name, email, and date of birth for the purpose of exam registration. Your data is stored securely on Firebase and is never sold to third parties. You have the right to request deletion of your data at any time via the settings page.</p>
-            <p><strong>Cookies & Local Storage:</strong> We use local storage to keep you logged in. By using this portal, you consent to the use of these technologies.</p>
-            <p><strong>Copyright:</strong> © 2026—2028 Institute of Board. All rights reserved. No part of this website or its exam materials may be reproduced without written permission.</p>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-grid">
-            <div>
-                <h2>∆ Institute of Board</h2>
-                <p>A rigorous, fee-free skills and academic preparatory academy focused on deep understanding and real-world skills.</p>
-                <div class="legal"><strong>Non-Accreditation Status:</strong> The IFB Certificate is NOT accredited. It is not registered with DHET or Umalusi. It does not carry NQF credits.</div>
-            </div>
-            <div>
-                <h2>Connect</h2>
-                <div class="footer-links">
-                    <a href="https://www.youtube.com/@IFBAcademy" target="_blank"><i data-lucide="youtube"></i> @IFBAcademy</a>
-                    <a href="https://www.instagram.com/institute_of_board" target="_blank"><i data-lucide="instagram"></i> @institute_of_board</a>
-                    <a href="mailto:n1nathaniel971@gmail.com"><i data-lucide="mail"></i> n1nathaniel971@gmail.com</a>
+                <div class="programme-action">
+                    <a href="apply.html?course=WEB" class="btn-primary dynamic-apply-btn">Apply Now</a>
                 </div>
             </div>
         </div>
-    </footer>
+    </section>
+
+    <!-- 6. NSC-ALIGNED ACADEMIC SUPPORT -->
+    <section class="section-block section-alt" id="nsc-support">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="file-check-2" style="width:16px;height:16px;"></i> NSC-Aligned Academic Support</div>
+            <h2 class="section-title">Targeted <span>Mathematics</span> &amp; Exam Practice</h2>
+            <p class="section-lead">Supplementary online study materials and practice support aligned with National Senior Certificate (NSC) Mathematics topics to reinforce school-level readiness.</p>
+
+            <div class="two-col-grid">
+                <div class="card-surface card-accent-left feature-card">
+                    <h3>Topic Reinforcement &amp; Problem Sets</h3>
+                    <p>Structured digital practice across algebra, functions, calculus, trigonometry, and Euclidean/analytical geometry so learners can identify gaps early and strengthen accuracy.</p>
+                </div>
+                <div class="card-surface card-accent-left feature-card">
+                    <h3>Exam Technique &amp; Revision Guidance</h3>
+                    <p>Clear step-by-step worked solutions and timed practice guidance designed to help learners manage multi-mark questions and common examination pitfalls online.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TUTORING SERVICES -->
+    <section class="section-block section-dark" id="tutoring">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="graduation-cap" style="width:16px;height:16px;"></i> Tutoring Services</div>
+            <h2 class="section-title">Separate <span>Academic</span> Assistance</h2>
+            <p class="section-lead">Tutoring at IFB is a distinct academic support service separate from formal course enrolment and separate from general WhatsApp community membership.</p>
+
+            <div class="two-col-grid">
+                <div class="card-surface feature-card">
+                    <h3>Focused Concept Support</h3>
+                    <p>Designed for learners who need targeted help breaking down difficult topics, reviewing homework or practice exercises, and building confidence in Mathematics.</p>
+                </div>
+                <div class="card-surface feature-card">
+                    <h3>Independent of Course Admission</h3>
+                    <p>Requesting or receiving tutoring assistance does not automatically enrol a learner in an IFB programme, nor does joining the WhatsApp group register a learner for tutoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. WHY CHOOSE IFB -->
+    <section class="section-block section-alt" id="why">
+        <div class="container">
+            <div class="why-split">
+                <div>
+                    <div class="section-eyebrow"><i data-lucide="award" style="width:16px;height:16px;"></i> Why Choose IFB</div>
+                    <h2 class="section-title">Why <span>Choose</span> IFB?</h2>
+                    <div class="why-list">
+                        <div class="why-item">
+                            <div class="why-icon"><i data-lucide="globe"></i></div>
+                            <div>
+                                <h3>Rigorous Problem-Solving</h3>
+                                <p>Our independently developed curriculum emphasises proof, reasoning, and multi-step analytical thinking rather than rote memorisation.</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon"><i data-lucide="heart-handshake"></i></div>
+                            <div>
+                                <h3>Fee-Free Access</h3>
+                                <p>IFB programmes are offered at R0.00 tuition so cost does not block motivated learners from accessing structured online study materials.</p>
+                            </div>
+                        </div>
+                        <div class="why-item">
+                            <div class="why-icon"><i data-lucide="briefcase"></i></div>
+                            <div>
+                                <h3>Practical Skills &amp; Clarity</h3>
+                                <p>Learners build lasting mathematical fluency and technical skills through guided digital work and clear academic feedback.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-image" role="img" aria-label="Learner studying online with digital notes"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. PROSPECTUS AND OFFICIAL PUBLICATIONS -->
+    <section class="section-block section-dark" id="publications">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="book-marked" style="width:16px;height:16px;"></i> Prospectus and Official Publications</div>
+            <h2 class="section-title">Official <span>Documents</span> &amp; Notices</h2>
+            <p class="section-lead">Review IFB&rsquo;s official academic notices, programme outlines, and accreditation disclosures before applying.</p>
+
+            <div class="three-col-grid">
+                <div class="card-surface card-accent-top feature-card">
+                    <h3>2027 Online Prospectus Overview</h3>
+                    <p>Outlines IFB&rsquo;s remote learning model, Mathematics and Web Development tracks, key dates, and application rules for the 2027 cycle.</p>
+                    <a href="#admissions" style="color: #E06C7A; font-size: 13px; font-weight: 700;">View Admissions Details &rarr;</a>
+                </div>
+                <div class="card-surface card-accent-top feature-card">
+                    <h3>Admissions Examination (AE) Guide</h3>
+                    <p>Explains the 100-mark Admissions Examination format, high school mathematics scope, and single-programme selection rule per cycle.</p>
+                    <a href="apply.html" style="color: #E06C7A; font-size: 13px; font-weight: 700;">Go to Application Portal &rarr;</a>
+                </div>
+                <div class="card-surface card-accent-top feature-card">
+                    <h3>Non-Accreditation &amp; Policy Notice</h3>
+                    <p>Confirms that IFB is an independent online educational institution whose certificates are not DHET-, Umalusi-, or SAQA-accredited.</p>
+                    <a href="#footer" style="color: #E06C7A; font-size: 13px; font-weight: 700;">Read Legal Notice &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. ADMISSIONS -->
+    <section class="section-block section-alt" id="admissions">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="clipboard-check" style="width:16px;height:16px;"></i> Admissions</div>
+            <h2 class="section-title">How <span>Admissions</span> Work</h2>
+
+            <div class="admissions-banner">
+                <h3>The Admissions Examination (AE Paper)</h3>
+                <p>To help match applicants with the demands of IFB&rsquo;s online programmes, every applicant writes the AE Paper &mdash; a 100-mark examination covering high school mathematics. Applicants may select one programme per application cycle, with applications closing on <strong>17 January 2027</strong> and the AE Paper scheduled for <strong>21 January 2027</strong>.</p>
+                <a href="apply.html" id="assessmentMainBtn" class="btn-secondary">Apply for the AE Paper</a>
+            </div>
+
+            <h3 style="font-size: 20px; font-weight: 800; text-transform: uppercase; margin-bottom: 14px;">Ways of Engaging with IFB</h3>
+            <p style="color: var(--gray); font-size: 14px; margin-bottom: 18px;">Each option serves a distinct purpose. Joining the WhatsApp group is never formal admission or course registration.</p>
+
+            <div class="distinction-table-wrap">
+                <table class="distinction-table">
+                    <thead>
+                        <tr>
+                            <th>Engagement</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>IFB Courses</td>
+                            <td>Enrol in an independently developed IFB educational programme</td>
+                        </tr>
+                        <tr>
+                            <td>Tutoring</td>
+                            <td>Obtain separate academic assistance</td>
+                        </tr>
+                        <tr>
+                            <td>WhatsApp Community</td>
+                            <td>Follow announcements and communicate with the wider community</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. IFB WHATSAPP COMMUNITY -->
+    <section class="section-block section-dark" id="community">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="message-circle" style="width:16px;height:16px;"></i> IFB WhatsApp Community</div>
+            <h2 class="section-title">Join the IFB Community</h2>
+
+            <div class="whatsapp-box">
+                <div>
+                    <div class="whatsapp-badge"><i data-lucide="radio" style="width:14px;height:14px;"></i> Official community channel</div>
+                    <h3 style="font-size: 24px; font-weight: 900; margin-bottom: 10px;">IFB WhatsApp Group</h3>
+                    <blockquote class="whatsapp-quote">
+                        &ldquo;Connect with the Institute of Board community through our official WhatsApp group. Stay informed about announcements, academic updates, educational opportunities and other important institutional information.&rdquo;
+                    </blockquote>
+                    <a href="https://chat.whatsapp.com/ifb-official-community" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        <i data-lucide="external-link" style="width:16px;height:16px;"></i> Join the WhatsApp Group
+                    </a>
+                    <p class="whatsapp-note"><strong>Important:</strong> WhatsApp membership is separate from formal IFB course application or registration, and joining the WhatsApp group is never formal admission.</p>
+                </div>
+
+                <div class="whatsapp-side">
+                    <h4 style="font-size: 16px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">What to Expect</h4>
+                    <ul style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--gray);">
+                        <li>&bull; Timely announcements and deadline reminders</li>
+                        <li>&bull; Academic updates and study opportunities</li>
+                        <li>&bull; Community communication across IFB learners</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. BULLETIN AND ANNOUNCEMENTS -->
+    <section class="section-block section-alt" id="bulletin">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="bell-ring" style="width:16px;height:16px;"></i> Bulletin and Announcements</div>
+            <h2 class="section-title">Bulletin <span>Board</span></h2>
+
+            <div class="bulletin-grid">
+                <div class="card-surface card-accent-left bulletin-card">
+                    <h4>2027 Applications Open</h4>
+                    <p>Online applications for the 2027 academic year are open. The application portal will close on <strong>17 January 2027</strong>. Late applications will not be accepted.</p>
+                </div>
+                <div class="card-surface card-accent-left bulletin-card">
+                    <h4>AE Paper Date Announced</h4>
+                    <p>The Admissions Examination (AE) is scheduled for <strong>21 January 2027</strong>. Registered applicants will view their unique examination codes on their student dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. STUDENT PORTAL -->
+    <section class="section-block section-dark" id="portal">
+        <div class="container">
+            <div class="section-eyebrow"><i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i> Student Portal</div>
+            <h2 class="section-title">Digital <span>Learner</span> Workspace</h2>
+
+            <div class="portal-box">
+                <div style="max-width: 640px;">
+                    <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Access Your IFB Account</h3>
+                    <p style="font-size: 14px; color: var(--gray);">Sign in to check your application status, view your AE Paper code, access learning resources, and manage your account settings online.</p>
+                </div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <a href="dashboard.html" class="btn-primary">Open Student Portal</a>
+                    <a href="resources.html" class="btn-secondary">Learning Resources</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. FREQUENTLY ASKED QUESTIONS -->
+    <section class="section-block section-alt" id="faq">
+        <div class="container-narrow">
+            <div class="section-eyebrow"><i data-lucide="help-circle" style="width:16px;height:16px;"></i> Frequently Asked Questions</div>
+            <h2 class="section-title">Common <span>Questions</span></h2>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Does IFB have a physical campus I need to visit? <i data-lucide="chevron-down" style="width:18px;height:18px;color:var(--gray);"></i></summary>
+                    <p>No. Institute of Board (IFB) operates as an online educational institution, enabling learners to access educational resources, academic guidance, and digital communication remotely.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does joining the IFB WhatsApp group mean I am admitted to a course? <i data-lucide="chevron-down" style="width:18px;height:18px;color:var(--gray);"></i></summary>
+                    <p>No. WhatsApp membership is separate from formal IFB course application or registration and is never formal admission. Course applicants must complete the official application process and write the AE Paper.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do IFB courses, tutoring, and the WhatsApp community differ? <i data-lucide="chevron-down" style="width:18px;height:18px;color:var(--gray);"></i></summary>
+                    <p>IFB Courses are structured online programmes you apply to join, Tutoring provides separate academic assistance, and the WhatsApp Community is an official channel for announcements, updates, and community communication.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is the IFB Certificate accredited by DHET, Umalusi, or SAQA? <i data-lucide="chevron-down" style="width:18px;height:18px;color:var(--gray);"></i></summary>
+                    <p>No. IFB is an independent online educational institution. Its certificates are not accredited by DHET, Umalusi, or SAQA and do not carry NQF credits.</p>
+                </details>
+            </div>
+        </div>
+    </section>
 </main>
+
+<!-- 15. CONTACT AND FOOTER -->
+<footer class="footer" id="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>∆ Institute of Board</h2>
+            <p>An Independent Online Educational Institution providing online educational programmes, academic support with a focus on Mathematics, and digital learning resources.</p>
+            <div class="legal">
+                <strong>Non-Accreditation &amp; Policy Notice:</strong> Institute of Board (IFB) is an independent online institution. IFB certificates are NOT accredited by DHET, Umalusi, or SAQA and do not carry NQF credits. Personal data collected for portal registration is handled in line with POPIA and GDPR. &copy; 2026&ndash;2028 Institute of Board.
+            </div>
+        </div>
+        <div>
+            <h2>Contact &amp; Connect</h2>
+            <div class="footer-links">
+                <a href="https://chat.whatsapp.com/ifb-official-community" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i> IFB WhatsApp Group (Official Community)</a>
+                <a href="mailto:n1nathaniel971@gmail.com"><i data-lucide="mail"></i> n1nathaniel971@gmail.com</a>
+                <a href="https://www.youtube.com/@IFBAcademy" target="_blank" rel="noopener noreferrer"><i data-lucide="youtube"></i> @IFBAcademy</a>
+                <a href="https://www.instagram.com/institute_of_board" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i> @institute_of_board</a>
+            </div>
+        </div>
+    </div>
+</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-const firebaseConfig = { apiKey: "AIzaSyA6HO7n6wCZEeCgKxJLjB-MjL0ZFGR7svU", authDomain: "nyldevcourses.firebaseapp.com", projectId: "nyldevcourses", storageBucket: "nyldevcourses.firebasestorage.app", messagingSenderId: "16687006873", appId: "1:16687006873:web:b7d66ad1024ccd92722408" };
+const firebaseConfig = {
+    apiKey: "AIzaSyA6HO7n6wCZEeCgKxJLjB-MjL0ZFGR7svU",
+    authDomain: "nyldevcourses.firebaseapp.com",
+    projectId: "nyldevcourses",
+    storageBucket: "nyldevcourses.firebasestorage.app",
+    messagingSenderId: "16687006873",
+    appId: "1:16687006873:web:b7d66ad1024ccd92722408"
+};
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -351,17 +1072,21 @@ window.acceptCookies = function() {
     cookieBanner.classList.remove('show');
 };
 
-// SCROLL
+// SCROLL HEADER
 window.addEventListener('scroll', () => {
     const header = document.getElementById('mainHeader');
     if (window.scrollY > 50) header.classList.add('scrolled');
     else header.classList.remove('scrolled');
 });
 
-// MENU
+// MOBILE / OVERLAY MENU
 window.toggleMenu = function() {
-    document.getElementById('mobileMenu').classList.toggle('active');
-    document.getElementById('hamburgerBtn').classList.toggle('active');
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    const isOpen = menu.classList.toggle('active');
+    btn.classList.toggle('active', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+    menu.setAttribute('aria-hidden', String(!isOpen));
 };
 
 window.logout = async function() {
@@ -376,15 +1101,15 @@ onAuthStateChanged(auth, async (user) => {
         const docRef = doc(db, "users", user.uid);
         const docSnap = await getDoc(docRef);
 
+        document.getElementById('publicMenuLinks').style.display = 'none';
+        document.getElementById('privateMenuLinks').style.display = 'flex';
+
         if (docSnap.exists()) {
             localStorage.setItem('ifb_session', 'active');
-            
-            document.getElementById('publicMenuLinks').style.display = 'none';
-            document.getElementById('privateMenuLinks').style.display = 'block';
-            
+
             document.getElementById('heroMainBtn').innerText = "View My Course";
             document.getElementById('heroMainBtn').href = "dashboard.html";
-            
+
             const assessBtn = document.getElementById('assessmentMainBtn');
             assessBtn.innerText = "View My Course";
             assessBtn.href = "dashboard.html";
@@ -394,27 +1119,23 @@ onAuthStateChanged(auth, async (user) => {
                 btn.href = "dashboard.html";
             });
         } else {
-            document.getElementById('publicMenuLinks').style.display = 'none';
-            document.getElementById('privateMenuLinks').style.display = 'block';
-            
             document.getElementById('heroMainBtn').innerText = "Complete Application";
             document.getElementById('heroMainBtn').href = "apply.html";
         }
     } else {
         localStorage.removeItem('ifb_session');
-        document.getElementById('publicMenuLinks').style.display = 'block';
+        document.getElementById('publicMenuLinks').style.display = 'flex';
         document.getElementById('privateMenuLinks').style.display = 'none';
-        
+
         document.getElementById('heroMainBtn').innerText = "Apply Now";
         document.getElementById('heroMainBtn').href = "apply.html";
-        
+
         const assessBtn = document.getElementById('assessmentMainBtn');
         assessBtn.innerText = "Apply for the AE Paper";
         assessBtn.href = "apply.html";
 
         document.querySelectorAll('.dynamic-apply-btn').forEach(btn => {
             btn.innerText = "Apply Now";
-            btn.href = "apply.html"; 
         });
     }
 });
