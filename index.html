@@ -1,18 +1,1096 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="theme-color" content="#000000"> <title>IFB Academy | Institute of Board</title> <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 L92 85 H8 Z' fill='%237A1F2B'/%3E%3C/svg%3E"> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"> <script src="https://unpkg.com/lucide@latest"></script> <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script> <style> :root { --black: #000000; --maroon: #7A1F2B; --maroon-hover: #5A1620; --white: #FFFFFF; --silver: #E2E8F0; --gray: #A1A1AA; --card: #0A0A0A; --line: #27272A; } * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; } html { scroll-behavior: smooth; overflow-x: hidden; } body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; } button, input { font: inherit; } a { color: inherit; text-decoration: none; } button { cursor: pointer; } /* HEADER */ .header { position: fixed; top: 0; left: 0; width: 100%; height: 82px; padding: 0 6%; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,.96); border-bottom: 1px solid var(--line); z-index: 1000; backdrop-filter: blur(12px); } .brand { display: flex; align-items: center; gap: 12px; } .brand-logo { width: 42px; height: 42px; background: var(--white); color: var(--maroon); border-radius: 50%; display: grid; place-items: center; font-size: 23px; font-weight: 900; } .brand-name { font-size: 18px; font-weight: 900; letter-spacing: -.5px; } .header-actions { display: flex; align-items: center; gap: 12px; } .menu-btn { width: 43px; height: 43px; border: 1px solid var(--silver); background: transparent; color: white; display: grid; place-items: center; } /* NAVIGATION */ .mobile-menu { position: fixed; inset: 0; background: rgba(0,0,0,.98); z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px; opacity: 0; pointer-events: none; transition: .3s; } .mobile-menu.active { opacity: 1; pointer-events: auto; } .mobile-menu a, .mobile-menu button { font-size: 23px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; background: transparent; border: none; color: white; } .mobile-menu a:hover, .mobile-menu button:hover { color: var(--maroon); } /* GENERAL */ .container { max-width: 1200px; width: 88%; margin: auto; } main { padding-top: 82px; } .section { padding: 65px 0; } .section-heading { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; border-left: 4px solid var(--maroon); padding-left: 14px; margin-bottom: 25px; } .muted { color: var(--gray); } .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 20px; font-size: 13px; font-weight: 800; border: 1px solid var(--maroon); background: var(--maroon); color: white; transition: .2s; } .btn:hover { background: var(--maroon-hover); } .btn-outline { background: transparent; border-color: var(--silver); } .btn-outline:hover { background: var(--silver); color: black; } /* HERO */ .hero { min-height: 460px; display: flex; align-items: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); } .hero::after { content: "∆"; position: absolute; right: 7%; top: 50%; transform: translateY(-50%); font-size: clamp(200px, 35vw, 430px); font-weight: 900; color: rgba(122,31,43,.13); pointer-events: none; } .hero-content { position: relative; z-index: 2; max-width: 720px; padding: 75px 0; } .eyebrow { color: var(--silver); font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; } .hero h1 { font-size: clamp(38px, 7vw, 76px); font-weight: 900; line-height: 1.05; letter-spacing: -3px; text-transform: uppercase; } .hero h1 span { color: var(--maroon); } .hero p { color: var(--gray); margin: 22px 0 28px; max-width: 550px; font-size: 15px; } .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; } /* STUDENT DASHBOARD */ .student-section { padding-top: 45px; } .student-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--silver); margin-bottom: 30px; } .profile { display: flex; align-items: center; gap: 18px; } .profile-icon { width: 72px; height: 72px; background: var(--maroon); border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 900; } .profile h2 { font-size: 25px; font-weight: 900; text-transform: uppercase; line-height: 1.2; } .profile p { color: var(--gray); font-size: 12px; margin-top: 5px; } .id-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 35px; } .id-card { background: var(--card); border: 1px solid var(--silver); padding: 17px; min-width: 0; } .id-card small { display: block; font-size: 10px; color: var(--gray); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; } .id-card strong { display: block; font-family: 'Courier Prime', monospace; font-size: 17px; margin-top: 8px; overflow-wrap: anywhere; } .student-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; } .panel { background: var(--card); border: 1px solid var(--line); padding: 25px; } .panel h3 { font-size: 17px; font-weight: 900; text-transform: uppercase; margin-bottom: 18px; } .status { display: inline-block; padding: 5px 10px; border: 1px solid var(--silver); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 18px; } .status.active { border-color: #15803D; color: #4ADE80; } .status.pending { border-color: var(--maroon); color: #FCA5A5; } .detail-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; } .detail-row span:first-child { color: var(--gray); } .detail-row strong { text-align: right; overflow-wrap: anywhere; } /* EXAM SLIP */ .slip-wrapper { background: white; color: black; padding: 25px; font-family: 'Courier Prime', monospace; max-width: 390px; margin: auto; } .slip-header { text-align: center; border-bottom: 2px dashed black; padding-bottom: 15px; margin-bottom: 18px; } .slip-header h2 { font-size: 23px; font-weight: 900; } .slip-header p { font-size: 10px; text-transform: uppercase; } .slip-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 11px; font-size: 12px; } .slip-row span:first-child { color: #555; font-weight: 700; text-transform: uppercase; } .slip-row strong { text-align: right; overflow-wrap: anywhere; } .slip-divider { border-top: 1px dashed black; margin: 17px 0; } .barcode { width: 100%; height: 55px; } .qr { width: 90px; margin: 12px auto; } .qr svg { width: 100%; height: 100%; } .slip-warning { border: 1px solid var(--maroon); color: var(--maroon); padding: 8px; text-align: center; font-size: 9px; font-weight: 700; margin-top: 15px; } /* ACTION CARDS */ .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; } .action-card { background: var(--card); border: 1px solid var(--silver); padding: 25px; transition: .2s; } .action-card:hover { border-color: var(--maroon); transform: translateY(-3px); } .action-card i { color: var(--maroon); width: 30px; height: 30px; margin-bottom: 15px; } .action-card h3 { font-size: 17px; font-weight: 900; text-transform: uppercase; } .action-card p { font-size: 12px; color: var(--gray); margin: 8px 0 18px; } /* PUBLIC CONTENT */ .public-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } .public-card { background: var(--card); border: 1px solid var(--line); padding: 25px; } .public-card h3 { font-size: 17px; margin: 12px 0; text-transform: uppercase; } .public-card i { color: var(--maroon); width: 30px; height: 30px; } .public-card p { color: var(--gray); font-size: 13px; } /* FOOTER */ footer { border-top: 1px solid var(--silver); padding: 35px 6%; text-align: center; color: var(--gray); font-size: 12px; } .footer-brand { color: white; font-weight: 900; font-size: 18px; margin-bottom: 8px; } /* LOADING */ .loading { padding: 35px; text-align: center; color: var(--gray); } .hidden { display: none !important; } /* RESPONSIVE */ @media(max-width: 850px) { .student-layout { grid-template-columns: 1fr; } .public-grid { grid-template-columns: 1fr 1fr; } } @media(max-width: 600px) { .header { height: 72px; padding: 0 5%; } .container { width: 90%; } main { padding-top: 72px; } .hero { min-height: 420px; } .hero h1 { letter-spacing: -1.5px; } .id-grid { grid-template-columns: 1fr; } .action-grid, .public-grid { grid-template-columns: 1fr; } .profile-icon { width: 60px; height: 60px; } .profile h2 { font-size: 19px; } .panel { padding: 18px; } } </style> </head> <body> <header class="header"> <a href="index.html" class="brand"> <div class="brand-logo">∆</div> <div class="brand-name">IFB ACADEMY</div> </a> <div class="header-actions"> <button class="menu-btn" id="menuButton" aria-label="Open navigation"> <i data-lucide="menu"></i> </button> </div> </header> <nav class="mobile-menu" id="mobileMenu"> <a href="index.html">Home</a> <a href="dashboard.html">Dashboard</a> <a href="exam.html">Examination Portal</a> <a href="resources.html">Resources</a> <a href="settings.html">Settings</a> <a href="apply.html" id="applyLink">Apply</a> <button id="logoutButton" class="hidden">Logout</button> </nav> <main> <!-- HERO --> <section class="hero"> <div class="container"> <div class="hero-content"> <div class="eyebrow">Institute of Board · Mathematics</div> <h1> Knowledge.<br> Discipline.<br> <span>Excellence.</span> </h1> <p> An independent academic institution dedicated to mathematical learning, structured assessment and intellectual development. </p> <div class="hero-actions" id="publicHeroActions"> <a href="apply.html" class="btn"> Apply to IFB <i data-lucide="arrow-right"></i> </a> <a href="resources.html" class="btn btn-outline"> Explore Resources </a> </div> <div class="hero-actions hidden" id="studentHeroActions"> <a href="dashboard.html" class="btn"> My Dashboard <i data-lucide="arrow-right"></i> </a> <a href="exam.html" class="btn btn-outline"> Examination Portal </a> </div> </div> </div> </section> <!-- AUTHENTICATED STUDENT AREA --> <section class="section student-section hidden" id="studentSection"> <div class="container"> <div class="student-header"> <div class="profile"> <div class="profile-icon" id="profileInitial">S</div> <div> <h2 id="studentName">Loading student...</h2> <p>IFB ACADEMY · STUDENT ACCOUNT</p> </div> </div> <a href="settings.html" class="btn btn-outline"> <i data-lucide="settings"></i> Account Settings </a> </div> <h2 class="section-heading">Student Identification</h2> <div class="id-grid"> <div class="id-card"> <small>Student ID</small> <strong id="studentId">Loading...</strong> </div> <div class="id-card"> <small>Examination Number</small> <strong id="examNumber">Loading...</strong> </div> <div class="id-card"> <small>Security Code</small> <strong id="securityCode">••••••</strong> </div> </div> <div class="student-layout"> <div class="panel"> <h3>Academic Information</h3> <span class="status pending" id="studentStatus"> Checking status </span> <div class="detail-row"> <span>First Name</span> <strong id="firstName">—</strong> </div> <div class="detail-row"> <span>Last Name</span> <strong id="lastName">—</strong> </div> <div class="detail-row"> <span>Email Address</span> <strong id="studentEmail">—</strong> </div> <div class="detail-row"> <span>Programme</span> <strong>Mathematics</strong> </div> <div class="detail-row"> <span>Student Status</span> <strong id="academicStatus">—</strong> </div> <div class="detail-row"> <span>Assessment Result</span> <strong id="assessmentResult">—</strong> </div> <div class="detail-row"> <span>Account UID</span> <strong id="accountUid">—</strong> </div> </div> <div class="panel"> <h3>My Examination Slip</h3> <div class="slip-wrapper" id="examSlip"> <div class="slip-header"> <h2>∆ IFB</h2> <p>Institute of Board</p> <p>2027 Mathematics Programme</p> </div> <div class="slip-row"> <span>Student</span> <strong id="slipName">—</strong> </div> <div class="slip-row"> <span>Programme</span> <strong>Mathematics</strong> </div> <div class="slip-divider"></div> <div class="slip-row"> <span>Student ID</span> <strong id="slipStudentId">—</strong> </div> <div class="slip-row"> <span>Exam Number</span> <strong id="slipExamNumber">PENDING</strong> </div> <div class="slip-divider"></div> <svg class="barcode" id="barcode"></svg> <div class="qr" id="qrCode"></div> <div class="slip-warning"> PERSONAL STUDENT DOCUMENT. DO NOT SHARE YOUR SECURITY CREDENTIALS. </div> </div> <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"> <button class="btn" id="printSlip"> <i data-lucide="printer"></i> Print Slip </button> </div> </div> </div> <section class="section"> <h2 class="section-heading">Student Services</h2> <div class="action-grid"> <a href="exam.html" class="action-card"> <i data-lucide="monitor-play"></i> <h3>Examination Portal</h3> <p>Access the IFB examination environment.</p> <span class="btn">Enter Portal</span> </a> <a href="resources.html" class="action-card"> <i data-lucide="book-open"></i> <h3>Resource Library</h3> <p>Access learning materials, notes and examination resources.</p> <span class="btn btn-outline">Open Library</span> </a> <a href="dashboard.html" class="action-card"> <i data-lucide="layout-dashboard"></i> <h3>My Dashboard</h3> <p>View your student account and academic information.</p> <span class="btn btn-outline">Open Dashboard</span> </a> <a href="settings.html" class="action-card"> <i data-lucide="settings"></i> <h3>Account Settings</h3> <p>Manage your account preferences and information.</p> <span class="btn btn-outline">Manage Account</span> </a> </div> </section> </div> </section> <!-- PUBLIC VISITOR AREA --> <section class="section" id="publicSection"> <div class="container"> <h2 class="section-heading">Explore IFB Academy</h2> <div class="public-grid"> <div class="public-card"> <i data-lucide="graduation-cap"></i> <h3>Mathematics Programme</h3> <p> Develop mathematical understanding through structured learning and independent assessment. </p> </div> <div class="public-card"> <i data-lucide="book-open"></i> <h3>Learning Resources</h3> <p> Find available study materials and academic resources. </p> </div> <div class="public-card"> <i data-lucide="clipboard-check"></i> <h3>Independent Examinations</h3> <p> Learn about the IFB Mathematics examination pathway and assessment structure. </p> </div> </div> <div style="margin-top:35px;display:flex;gap:12px;flex-wrap:wrap"> <a href="apply.html" class="btn"> Admissions <i data-lucide="arrow-right"></i> </a> <a href="resources.html" class="btn btn-outline"> Browse Resources </a> </div> </div> </section> </main> <footer> <div class="footer-brand">∆ IFB ACADEMY</div> <p>Institute of Board</p> <p>Independent Mathematics Education</p> <p style="margin-top:15px"> © 2027 Institute of Board. All rights reserved. </p> </footer> <script type="module"> import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"; import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"; import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"; /* FIREBASE CONFIGURATION */ const firebaseConfig = { apiKey: "AIzaSyA6HO7n6wCZEeCgKxJLjB-MjL0ZFGR7svU", authDomain: "nyldevcourses.firebaseapp.com", projectId: "nyldevcourses", storageBucket: "nyldevcourses.firebasestorage.app", messagingSenderId: "16687006873", appId: "1:16687006873:web:b7d66ad1024ccd92722408" }; const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app); /* ELEMENT HELPERS */ const element = id => document.getElementById(id); function setText(id, value) { element(id).textContent = value ?? "—"; } function show(id) { element(id).classList.remove("hidden"); } function hide(id) { element(id).classList.add("hidden"); } /* NAVIGATION */ element("menuButton").addEventListener("click", () => { element("mobileMenu").classList.toggle("active"); }); document.querySelectorAll(".mobile-menu a").forEach(link => { link.addEventListener("click", () => { element("mobileMenu").classList.remove("active"); }); }); /* SECURITY CODE VISIBILITY */ let securityVisible = false; let currentStudentData = null; element("securityCode").addEventListener("click", () => { if (!currentStudentData) return; securityVisible = !securityVisible; setText( "securityCode", securityVisible ? currentStudentData.securityCode || "Not issued" : "••••••" ); }); /* STATUS */ function updateStatus(data) { const status = data.status || "Applicant"; const badge = element("studentStatus"); badge.textContent = status; badge.classList.remove("active", "pending"); if (status === "Student") { badge.classList.add("active"); } else { badge.classList.add("pending"); } setText("academicStatus", status); setText("assessmentResult", data.aeResult || "Not available"); } /* BARCODE AND QR */ function generateStudentSlip(data) { const studentId = data.studentId || ""; const examNumber = data.examinationNumber || ""; const name = `${data.firstName || ""} ${data.lastName || ""}`.trim(); setText("slipName", name || "Student"); setText("slipStudentId", studentId || "Pending"); setText("slipExamNumber", examNumber || "PENDING"); if (studentId && typeof JsBarcode === "function") { try { JsBarcode("#barcode", studentId, { format: "CODE128", width: 1.5, height: 45, displayValue: true, fontSize: 10, margin: 0, background: "#FFFFFF", lineColor: "#000000" }); } catch (error) { console.error("Barcode generation failed:", error); } } /* QR code contains identification details only. It does not contain the student's security code. */ const qrContainer = element("qrCode"); 
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#782029">
+<title>Institute of Board | IFB</title>
+<meta name="description" content="Institute of Board. Independent academic education, learning, development and assessment.">
 
-if (typeof qrcode === "function" && studentId) { try { const qr = qrcode(0, "M"); qr.addData([ "IFB", `SID:${studentId}`, `EXAM:${examNumber || "PENDING"}` ].join("\n")); qr.make(); qrContainer.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (error) { console.error("QR generation failed:", error); } } } 
-/* STUDENT DATA */ async function loadStudent(user) { const userRef = doc(db, "users", user.uid)
-; const snapshot = await getDoc(userRef); if (!snapshot.exists()) { window.locati
-on.href = "apply.html"; return; } const data = snapshot.data(); currentStudentData = data; const firstName = data.firstName || ""; const lastName = data.lastName || ""; const fullName = `${firstName} ${lastName}`.trim(); setText("studentName", fullName || "Student"); setText("profileInitial", firstName.charAt(0).toUpperCase() || "S"); setText("studentId", data.studentId || "PENDING"); setT
-ext("examNumber", data.examinationNumber || "Not issued"); setText("firstName", firstName); setText("lastNam
-e", lastName); setText("studentEmail", user.email || "Not available"); setText("accountUid", user.uid); setText("sec
-urityCode", "••••••"); updateStatus(data); generateStudentSlip(data); show("studen
-tSection"); show("studentHeroActions");
- show("logoutButton"); hide("publicH
-eroActions"); hide("applyLink"); element("publicSection").classList.add("hidden"); if (window.lucide) { lucide.createIcons(); } } /* AUTHENTICATION */ onAuthStateChanged(auth, async user => { if (user) 
-{ try { await loadStudent(user); } catch (error) { console.error("Student account loading failed:"
-, error); element("stud
-entSection").classList.remove("hidden"); setText("stu
-dentName", "Unable to load student information"); alert( "Your account is authenticated
-, but student information could not be loaded. Please try again." ); } } else { hide("studentSection"); hide("logoutButton"); show("publicSection"); show("publicHeroActions"); hide("studentHeroActions"); show("applyLink"); } if (window.lucide) { lucide.createIcons(); } }); /* LOGOUT */ element("logoutButton").addEventListener("click", async () => { try { await signOut(auth); window.location.href = "index.html"; } catch (error) { console.error("Logout failed:", error); alert("Unable to log out. Please try again."); } }); /* PRINT */ element("printSlip").addEventListener("click", () => { const slip = element("examSlip").innerHTML; const printWindow = window.open("", "_blank"); if (!printWindow) { alert("Please allow pop-ups to print your examination slip."); return; } printWindow.document.write(` <!DOCTYPE html> <html> <head> <title>IFB Examination Slip</title> <style> body { font-family: 'Courier New', monospace; padding: 30px; background: white; color: black; } .slip-wrapper { max-width: 390px; margin: auto; } .slip-header { text-align: center; border-bottom: 2px dashed black; padding-bottom: 15px; margin-bottom: 18px; } .slip-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 11px; font-size: 12px; } .slip-divider { border-top: 1px dashed black; margin: 17px 0; } .barcode { width: 100%; height: 55px; } .qr { width: 90px; margin: 12px auto; } .qr svg { width: 100%; } .slip-warning { border: 1px solid #7A1F2B; color: #7A1F2B; padding: 8px; text-align: center; font-size: 9px; } </style> </head> <body> <div class="slip-wrapper">${slip}</div> <script> window.onload = () => window.print(); <\/script> </body> </html> `); printWindow.document.close(); }); if (window.lucide) { lucide.createIcons(); } </script> </body> </html> 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --maroon:#782029;
+  --maroon-dark:#631921;
+  --white:#fff;
+  --off-white:#f8f8f8;
+  --text:#1f1f1f;
+  --muted:#696969;
+  --border:#e8e5e5;
+  --shadow:0 15px 45px rgba(0,0,0,.09);
+  --max-width:1240px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,sans-serif;background:#fff;color:var(--text);-webkit-font-smoothing:antialiased}
+body.menu-open{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+img{display:block;width:100%;object-fit:cover}
+.container{width:min(var(--max-width),calc(100% - 48px));margin:auto}
+
+/* HEADER */
+
+.site-header{
+  position:fixed;top:0;left:0;width:100%;height:84px;
+  z-index:1000;color:white;transition:.3s;
+}
+.site-header.scrolled{
+  height:72px;background:rgba(255,255,255,.97);
+  color:var(--text);box-shadow:0 3px 20px rgba(0,0,0,.07);
+  backdrop-filter:blur(14px);
+}
+.header-inner{
+  width:min(var(--max-width),calc(100% - 48px));
+  height:100%;margin:auto;display:flex;
+  justify-content:space-between;align-items:center;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-symbol{
+  width:43px;height:43px;border-radius:50%;
+  background:white;display:grid;place-items:center;flex-shrink:0;
+}
+.brand-symbol svg{width:30px;height:30px}
+.site-header.scrolled .brand-symbol{background:var(--maroon)}
+.site-header.scrolled .brand-symbol polygon,
+.site-header.scrolled .brand-symbol line{stroke:white}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:.35px}
+.brand-subtitle{font-size:9px;letter-spacing:2px;margin-top:3px;opacity:.8;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:22px}
+.portal-link{
+  font-size:11px;font-weight:700;letter-spacing:.4px;
+  padding:12px 17px;border:1px solid rgba(255,255,255,.6);
+  border-radius:4px;transition:.2s;
+}
+.portal-link:hover{background:white;color:var(--maroon)}
+.site-header.scrolled .portal-link{border-color:var(--maroon);color:var(--maroon)}
+.site-header.scrolled .portal-link:hover{background:var(--maroon);color:white}
+.menu-button{
+  width:40px;height:40px;border:0;background:transparent;
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-end;gap:6px;color:inherit;
+}
+.menu-button span{height:2px;background:currentColor;border-radius:3px;transition:.25s}
+.menu-button span:nth-child(1),.menu-button span:nth-child(3){width:27px}
+.menu-button span:nth-child(2){width:20px}
+.menu-button:hover span:nth-child(2){width:27px}
+.menu-button.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-button.active span:nth-child(2){opacity:0}
+.menu-button.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* MENU */
+
+.menu-overlay{
+  position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.48);
+  opacity:0;visibility:hidden;transition:.3s;
+}
+.menu-overlay.open{opacity:1;visibility:visible}
+.menu-drawer{
+  position:fixed;top:0;right:0;width:min(420px,90%);
+  height:100%;background:white;z-index:999;padding:32px;
+  transform:translateX(105%);transition:transform .35s;
+  overflow-y:auto;
+}
+.menu-drawer.open{transform:translateX(0)}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.drawer-title{font-family:Lora,serif;font-size:23px;color:var(--maroon)}
+.drawer-close{border:0;background:none;font-size:28px;color:var(--text)}
+.drawer-nav{padding:18px 0}
+.drawer-nav a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid #f0eeee;
+  font-size:13px;font-weight:600;transition:.2s;
+}
+.drawer-nav a:hover{color:var(--maroon)}
+.drawer-nav a span{color:#aaa;font-size:17px}
+.drawer-bottom{margin-top:18px;padding-top:20px;border-top:1px solid var(--border)}
+.drawer-bottom p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:15px}
+
+/* BUTTONS */
+
+.button-primary{
+  background:var(--maroon);color:white;border:1px solid var(--maroon);
+  padding:15px 22px;font-size:11px;font-weight:700;
+  border-radius:4px;display:inline-flex;align-items:center;gap:12px;
+  transition:.25s;
+}
+.button-primary:hover{background:var(--maroon-dark);transform:translateY(-2px)}
+.button-outline{
+  background:rgba(255,255,255,.08);color:white;
+  border:1px solid rgba(255,255,255,.65);
+  padding:15px 22px;font-size:11px;font-weight:700;
+  border-radius:4px;transition:.25s;backdrop-filter:blur(5px);
+}
+.button-outline:hover{background:white;color:var(--maroon)}
+
+/* HERO */
+
+.hero{
+  height:min(760px,94vh);min-height:590px;
+  position:relative;background:#241c1d;color:white;overflow:hidden;
+}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity 1s,visibility 1s;
+  background-size:cover;background-position:center;
+}
+.hero-slide.active{opacity:1;visibility:visible}
+.hero-slide:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(22,10,13,.84),rgba(36,13,17,.53) 52%,rgba(25,15,17,.12)),
+  linear-gradient(0deg,rgba(0,0,0,.35),transparent 55%);
+}
+.hero-content{
+  position:relative;z-index:2;width:min(var(--max-width),calc(100% - 48px));
+  margin:auto;height:100%;display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start;padding-top:65px;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-size:10px;letter-spacing:2.5px;font-weight:700;
+  margin-bottom:24px;color:rgba(255,255,255,.85);
+}
+.hero-eyebrow:before{content:"";height:2px;width:35px;background:#d69a9f}
+.hero-title{
+  font-family:Lora,Georgia,serif;
+  font-size:clamp(43px,6.5vw,76px);font-weight:500;
+  line-height:1.12;max-width:760px;letter-spacing:-1.8px;
+  margin-bottom:23px;
+}
+.hero-title em{color:#e9b9bd;font-weight:400}
+.hero-description{
+  max-width:550px;font-size:14px;line-height:1.9;
+  color:rgba(255,255,255,.85);margin-bottom:32px;
+}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.carousel-controls{
+  position:absolute;z-index:3;bottom:40px;
+  right:max(24px,calc((100% - var(--max-width))/2));
+  display:flex;align-items:center;gap:15px;
+}
+.carousel-count{font-size:11px;letter-spacing:2px;font-weight:600}
+.carousel-progress{width:100px;height:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.carousel-progress-fill{height:100%;background:white;width:0}
+.carousel-arrow{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);
+  background:transparent;color:white;font-size:19px;
+}
+.carousel-arrow:hover{background:white;color:var(--maroon)}
+.hero-bottom-label{
+  position:absolute;z-index:3;bottom:43px;
+  left:max(24px,calc((100% - var(--max-width))/2));
+  font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.7);
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section{padding:100px 0}
+.section-label{
+  color:var(--maroon);font-size:10px;font-weight:800;
+  letter-spacing:2.4px;text-transform:uppercase;margin-bottom:18px;
+}
+.section-heading{
+  font-family:Lora,Georgia,serif;
+  font-size:clamp(31px,4vw,46px);font-weight:500;
+  line-height:1.25;color:#242020;
+}
+.section-heading em{color:var(--maroon)}
+.section-text{color:var(--muted);font-size:13px;line-height:2;margin-top:20px}
+.text-link{
+  display:inline-flex;align-items:center;gap:12px;
+  color:var(--maroon);font-size:11px;font-weight:700;margin-top:24px;
+}
+.text-link span{transition:.2s}
+.text-link:hover span{transform:translateX(5px)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.intro-image{height:410px;overflow:hidden;position:relative}
+.intro-image img{height:100%}
+.intro-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(35,9,13,.25),transparent 60%)}
+
+/* ACADEMICS */
+
+.academics-section{background:var(--off-white)}
+.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:42px}
+.academic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.academic-card{background:white;border:1px solid #efeded;transition:.3s;overflow:hidden}
+.academic-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.academic-image{height:185px;overflow:hidden}
+.academic-image img{height:100%;transition:transform .5s}
+.academic-card:hover .academic-image img{transform:scale(1.06)}
+.academic-info{padding:22px 19px 24px}
+.academic-number{color:var(--maroon);font-size:10px;letter-spacing:1px;font-weight:800}
+.academic-info h3{font-family:Lora,serif;font-size:21px;margin:12px 0 10px}
+.academic-info p{color:var(--muted);font-size:11px;line-height:1.8;min-height:65px}
+.academic-info a{color:var(--maroon);font-size:10px;font-weight:700;display:inline-block;margin-top:18px}
+
+/* COURSES */
+
+.courses-panel{
+  background:var(--maroon);color:white;padding:55px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.courses-panel .section-label{color:#e7b9bd}
+.courses-panel .section-heading{color:white}
+.courses-panel .section-heading em{color:#efc4c8}
+.courses-panel p{color:rgba(255,255,255,.8);font-size:12px;line-height:1.9;margin-top:20px}
+.course-list{display:grid}
+.course-item{
+  padding:18px 0;border-bottom:1px solid rgba(255,255,255,.23);
+  display:flex;justify-content:space-between;font-size:12px;font-weight:600;
+}
+.course-item span{color:rgba(255,255,255,.65);font-size:17px}
+
+/* EXAMINATIONS */
+
+.examinations-section{background:#f7f6f6}
+.exam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.exam-card{background:white;padding:30px;border:1px solid var(--border);transition:.25s}
+.exam-card:hover{border-color:var(--maroon);box-shadow:var(--shadow);transform:translateY(-4px)}
+.exam-icon{
+  width:42px;height:42px;display:grid;place-items:center;
+  background:#f5e9ea;color:var(--maroon);border-radius:50%;
+  font-size:18px;margin-bottom:22px;
+}
+.exam-card h3{font-family:Lora,serif;font-size:20px;margin-bottom:10px}
+.exam-card p{color:var(--muted);font-size:11px;line-height:1.8}
+.exam-card a{display:inline-block;color:var(--maroon);font-size:10px;font-weight:700;margin-top:20px}
+
+/* DEVELOPMENT */
+
+.learning-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.learning-card{min-height:270px;padding:35px;background:#f5f3f3}
+.learning-card.dark{background:#262122;color:white}
+.learning-card h3{font-family:Lora,serif;font-size:27px;font-weight:500;max-width:340px;margin-bottom:15px}
+.learning-card p{color:var(--muted);font-size:12px;line-height:1.9;max-width:380px}
+.learning-card.dark p{color:rgba(255,255,255,.7)}
+.learning-card a{display:inline-block;color:var(--maroon);font-size:10px;font-weight:700;margin-top:24px}
+.learning-card.dark a{color:#edbfc3}
+
+/* ADMISSIONS */
+
+.admissions-section{background:#f6f3f3;padding:85px 0}
+.admissions-inner{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.admissions-inner p{color:var(--muted);font-size:12px;line-height:1.9;margin-top:15px;max-width:570px}
+
+/* FOOTER */
+
+.footer{background:#211c1d;color:white;padding:70px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:45px;padding-bottom:50px}
+.footer-brand-name{font-size:19px;font-weight:800}
+.footer-description{color:rgba(255,255,255,.6);font-size:11px;line-height:1.9;margin-top:16px;max-width:290px}
+.footer-column h4{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:20px;color:#e2b2b7}
+.footer-column a{display:block;color:rgba(255,255,255,.65);font-size:11px;margin:13px 0}
+.footer-column a:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-bottom p{color:rgba(255,255,255,.5);font-size:10px;line-height:1.8}
+
+/* LOGIN */
+
+.modal-overlay{
+  position:fixed;inset:0;z-index:1500;background:rgba(20,12,13,.65);
+  backdrop-filter:blur(5px);display:none;align-items:center;
+  justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex}
+.login-modal{
+  background:white;width:min(430px,100%);padding:38px;
+  position:relative;border-radius:6px;box-shadow:0 25px 80px rgba(0,0,0,.2);
+}
+.modal-close{position:absolute;top:13px;right:17px;background:none;border:0;font-size:25px;color:#777}
+.login-modal h2{font-family:Lora,serif;font-size:27px;color:var(--maroon);margin-bottom:8px}
+.login-modal>p{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:25px}
+.form-field{margin-bottom:17px}
+.form-field label{display:block;font-size:10px;font-weight:700;margin-bottom:8px}
+.form-field input{width:100%;height:46px;border:1px solid #dedada;padding:0 13px;border-radius:4px;outline:none;font-size:12px}
+.form-field input:focus{border-color:var(--maroon);box-shadow:0 0 0 3px rgba(120,32,41,.08)}
+.login-submit{width:100%;height:47px;background:var(--maroon);color:white;border:0;border-radius:4px;font-size:11px;font-weight:700;margin-top:5px}
+.login-submit:disabled{opacity:.6;cursor:wait}
+.login-message{font-size:11px;margin-top:14px;line-height:1.7;color:var(--maroon)}
+.login-message.success{color:#247a43}
+.login-help{font-size:10px;color:var(--muted);margin-top:17px;line-height:1.7}
+
+/* ACCOUNT STATUS */
+
+.account-status{
+  position:fixed;bottom:18px;right:18px;z-index:1100;
+  background:white;border:1px solid var(--border);box-shadow:var(--shadow);
+  border-radius:7px;padding:13px 16px;display:none;
+  align-items:center;gap:10px;font-size:10px;max-width:calc(100% - 36px);
+}
+.account-status.visible{display:flex}
+.account-dot{width:8px;height:8px;background:#27864e;border-radius:50%;flex-shrink:0}
+.account-name{font-weight:700;color:var(--maroon)}
+.account-role{color:var(--muted)}
+.account-logout{border:0;background:none;color:var(--maroon);font-size:10px;font-weight:700;margin-left:8px}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+  .academic-grid{grid-template-columns:repeat(2,1fr)}
+  .intro-grid{gap:40px}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .courses-panel{padding:40px;gap:35px}
+}
+@media(max-width:650px){
+  .container,.header-inner{width:calc(100% - 36px)}
+  .site-header{height:72px}
+  .brand-symbol{width:37px;height:37px}
+  .brand-name{font-size:12px}
+  .brand-subtitle{font-size:8px;letter-spacing:1.4px}
+  .header-actions{gap:12px}
+  .portal-link{font-size:9px;padding:10px}
+  .hero{min-height:650px;height:90vh}
+  .hero-content{width:calc(100% - 40px);padding-top:50px}
+  .hero-title{font-size:clamp(40px,11vw,58px)}
+  .hero-description{font-size:12px;max-width:95%}
+  .hero-bottom-label{display:none}
+  .carousel-controls{left:20px;right:20px;bottom:25px;justify-content:flex-end}
+  section.content-section{padding:72px 0}
+  .intro-grid{grid-template-columns:1fr;gap:32px}
+  .intro-image{height:290px}
+  .section-top{align-items:flex-start;flex-direction:column}
+  .academic-grid{gap:11px}
+  .academic-image{height:135px}
+  .academic-info{padding:15px 12px}
+  .academic-info h3{font-size:17px}
+  .academic-info p{font-size:10px;min-height:90px}
+  .courses-panel{grid-template-columns:1fr;padding:28px 22px;gap:25px}
+  .exam-grid{grid-template-columns:1fr}
+  .learning-grid{grid-template-columns:1fr}
+  .learning-card{min-height:235px;padding:27px}
+  .admissions-inner{align-items:flex-start;flex-direction:column}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .login-modal{padding:30px 23px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#home" class="brand" aria-label="Institute of Board homepage">
+      <div class="brand-symbol">
+        <svg viewBox="0 0 100 100" fill="none">
+          <polygon points="50,14 14,80 86,80" stroke="#782029" stroke-width="7" stroke-linejoin="round"/>
+          <line x1="10" y1="90" x2="90" y2="90" stroke="#782029" stroke-width="2.5" opacity=".3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">INSTITUTE OF BOARD</div>
+        <div class="brand-subtitle">ACADEMIC INSTITUTION</div>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <a href="#" class="portal-link" id="portalButton">STUDENT PORTAL</a>
+      <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<aside class="menu-drawer" id="menuDrawer" aria-hidden="true">
+  <div class="drawer-top">
+    <div class="drawer-title">Navigation</div>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">×</button>
+  </div>
+
+  <nav class="drawer-nav">
+    <a href="#home">Home <span>↗</span></a>
+    <a href="#about">About IFB <span>↗</span></a>
+    <a href="#academics">Academics <span>↗</span></a>
+    <a href="#courses">Courses <span>↗</span></a>
+    <a href="#inspire">Inspire Creativity <span>↗</span></a>
+    <a href="#learning">Digital Learning <span>↗</span></a>
+    <a href="#examinations">Examinations <span>↗</span></a>
+    <a href="#admissions">Admissions <span>↗</span></a>
+    <a href="#documents">Documents <span>↗</span></a>
+    <a href="#donations">Donations <span>↗</span></a>
+    <a href="#contact">Contact <span>↗</span></a>
+  </nav>
+
+  <div class="drawer-bottom">
+    <a href="#" class="button-primary" id="drawerPortalButton">Access Student Portal →</a>
+    <p>Institute of Board. Independent academic education and assessment.</p>
+  </div>
+</aside>
+
+<main>
+
+<!-- HERO CAROUSEL -->
+<section class="hero" id="home">
+  <div class="hero-slides">
+
+    <div class="hero-slide active"
+      style="background-image:url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=2000&q=85')"
+      data-eyebrow="MATHEMATICAL SCIENCES"
+      data-title="Explore the world of <em>Mathematics.</em>"
+      data-description="Develop mathematical understanding, analytical thinking and the ability to approach complex problems with confidence.">
+    </div>
+
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=2000&q=85')"
+      data-eyebrow="BIOLOGICAL SCIENCES"
+      data-title="Understand the science of <em>life.</em>"
+      data-description="Explore biological systems, living organisms and the scientific principles that explain the natural world.">
+    </div>
+
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=2000&q=85')"
+      data-eyebrow="PHYSICAL SCIENCES"
+      data-title="Discover the principles of <em>Physics.</em>"
+      data-description="Investigate matter, energy, motion and the physical laws that shape the universe.">
+    </div>
+
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=2000&q=85')"
+      data-eyebrow="CHEMICAL SCIENCES"
+      data-title="Investigate the world of <em>Chemistry.</em>"
+      data-description="Study matter, chemical reactions and the interactions that define the materials around us.">
+    </div>
+
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=85')"
+      data-eyebrow="INSTITUTE OF BOARD"
+      data-title="Learning. Development. <em>Possibility.</em>"
+      data-description="Discover our academic programmes, courses, examination system and student development initiatives.">
+    </div>
+
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="heroEyebrow">MATHEMATICAL SCIENCES</div>
+    <h1 class="hero-title" id="heroTitle">Explore the world of <em>Mathematics.</em></h1>
+    <p class="hero-description" id="heroDescription">
+      Develop mathematical understanding, analytical thinking and the ability to approach complex problems with confidence.
+    </p>
+    <div class="hero-actions">
+      <a href="#academics" class="button-primary">Explore Academics →</a>
+      <a href="#about" class="button-outline">Discover IFB</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom-label">INSTITUTE OF BOARD · ACADEMIC INSTITUTION</div>
+
+  <div class="carousel-controls">
+    <div class="carousel-count"><span id="slideCurrent">01</span> / 05</div>
+    <div class="carousel-progress"><div class="carousel-progress-fill" id="progressFill"></div></div>
+    <button class="carousel-arrow" id="previousSlide" aria-label="Previous slide">‹</button>
+    <button class="carousel-arrow" id="nextSlide" aria-label="Next slide">›</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="content-section" id="about">
+  <div class="container intro-grid">
+    <div>
+      <div class="section-label">ABOUT THE INSTITUTE</div>
+      <h2 class="section-heading">An independent institution focused on <em>academic development.</em></h2>
+      <p class="section-text">
+        The Institute of Board is an independent educational institution
+        dedicated to academic learning, curriculum development,
+        assessment and student development.
+      </p>
+      <p class="section-text">
+        Through its academic programmes and institutional initiatives,
+        IFB seeks to create structured learning opportunities and
+        encourage analytical thinking, knowledge and personal growth.
+      </p>
+      <a href="#academics" class="text-link">Explore the Institute <span>→</span></a>
+    </div>
+    <div class="intro-image">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1100&q=85" alt="Students in an academic environment" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section class="content-section academics-section" id="academics">
+  <div class="container">
+    <div class="section-top">
+      <div>
+        <div class="section-label">OUR ACADEMIC AREAS</div>
+        <h2 class="section-heading">Explore our <em>disciplines.</em></h2>
+      </div>
+      <a href="#courses" class="text-link">Explore courses <span>→</span></a>
+    </div>
+
+    <div class="academic-grid">
+      <article class="academic-card">
+        <div class="academic-image"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=700&q=80" alt="Mathematics" loading="lazy"></div>
+        <div class="academic-info">
+          <div class="academic-number">01 / DISCIPLINE</div>
+          <h3>Mathematics</h3>
+          <p>Mathematical reasoning, algebra, functions, calculus and advanced problem-solving.</p>
+          <a href="#courses">EXPLORE SUBJECT →</a>
+        </div>
+      </article>
+
+      <article class="academic-card">
+        <div class="academic-image"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Biology" loading="lazy"></div>
+        <div class="academic-info">
+          <div class="academic-number">02 / DISCIPLINE</div>
+          <h3>Biology</h3>
+          <p>Living organisms, biological processes, human anatomy and life sciences.</p>
+          <a href="#courses">EXPLORE SUBJECT →</a>
+        </div>
+      </article>
+
+      <article class="academic-card">
+        <div class="academic-image"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=700&q=80" alt="Physics" loading="lazy"></div>
+        <div class="academic-info">
+          <div class="academic-number">03 / DISCIPLINE</div>
+          <h3>Physics</h3>
+          <p>Motion, forces, energy, electricity and the principles of the physical world.</p>
+          <a href="#courses">EXPLORE SUBJECT →</a>
+        </div>
+      </article>
+
+      <article class="academic-card">
+        <div class="academic-image"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=700&q=80" alt="Chemistry" loading="lazy"></div>
+        <div class="academic-info">
+          <div class="academic-number">04 / DISCIPLINE</div>
+          <h3>Chemistry</h3>
+          <p>Atomic structure, chemical bonding, reactions and the properties of matter.</p>
+          <a href="#courses">EXPLORE SUBJECT →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="content-section" id="courses">
+  <div class="container">
+    <div class="courses-panel">
+      <div>
+        <div class="section-label">ACADEMIC PROGRAMMES</div>
+        <h2 class="section-heading">Structured learning through <em>courses.</em></h2>
+        <p>
+          Explore IFB courses, subject outlines, modules, learning outcomes
+          and supporting academic resources. Course information will be
+          published through the Institute's academic library.
+        </p>
+        <a href="#learning" class="button-outline" style="display:inline-flex;margin-top:25px">Explore Learning Resources →</a>
+      </div>
+      <div class="course-list">
+        <a href="#academics" class="course-item">Mathematics <span>↗</span></a>
+        <a href="#academics" class="course-item">Biology <span>↗</span></a>
+        <a href="#academics" class="course-item">Physics <span>↗</span></a>
+        <a href="#academics" class="course-item">Chemistry <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMINATIONS -->
+<section class="content-section examinations-section" id="examinations">
+  <div class="container">
+    <div class="section-label">ASSESSMENT AND EXAMINATIONS</div>
+    <h2 class="section-heading">Academic assessment, <em>structured.</em></h2>
+    <p class="section-text" style="max-width:620px">
+      Discover the Institute's examination framework, assessment information
+      and examination resources.
+    </p>
+
+    <div class="exam-grid">
+      <article class="exam-card">
+        <div class="exam-icon">▤</div>
+        <h3>Examination Information</h3>
+        <p>Information about examination procedures, sessions and candidate requirements.</p>
+        <a href="#documents">EXAMINATION INFORMATION →</a>
+      </article>
+      <article class="exam-card">
+        <div class="exam-icon">▧</div>
+        <h3>Past Examination Papers</h3>
+        <p>Explore published examination papers organised by academic year, subject and paper.</p>
+        <a href="#documents">EXAMINATION ARCHIVE →</a>
+      </article>
+      <article class="exam-card">
+        <div class="exam-icon">✓</div>
+        <h3>Assessment Guidelines</h3>
+        <p>Understand assessment requirements, examination rules and candidate guidelines.</p>
+        <a href="#documents">VIEW GUIDELINES →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL LEARNING AND INSPIRE -->
+<section class="content-section" id="learning">
+  <div class="container">
+    <div class="section-label">LEARNING AND DEVELOPMENT</div>
+    <h2 class="section-heading">Resources for <em>learning.</em></h2>
+
+    <div class="learning-grid">
+      <article class="learning-card" id="documents">
+        <h3>Digital Learning Library</h3>
+        <p>Access published study materials, academic guidelines, curricula, annual teaching plans and learning resources.</p>
+        <a href="resources.html">EXPLORE LIBRARY →</a>
+      </article>
+
+      <article class="learning-card dark" id="inspire">
+        <h3>Inspire Creativity</h3>
+        <p>A student development and mentorship initiative focused on communication, personal development, financial literacy and workplace readiness.</p>
+        <a href="#contact">DISCOVER THE PROGRAMME →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="admissions-section" id="admissions">
+  <div class="container admissions-inner">
+    <div>
+      <div class="section-label">ADMISSIONS</div>
+      <h2 class="section-heading">Begin your <em>academic journey.</em></h2>
+      <p>Find information about registration, admission requirements, application procedures and academic entry assessments.</p>
+    </div>
+    <a href="apply.html" class="button-primary">Admission Information →</a>
+  </div>
+</section>
+
+<!-- DONATIONS -->
+<section class="content-section" id="donations">
+  <div class="container">
+    <div class="section-label">SUPPORT THE INSTITUTE</div>
+    <h2 class="section-heading">Contribute to the development of <em>education.</em></h2>
+    <p class="section-text" style="max-width:680px">
+      Contributions can support curriculum development, learning resources,
+      digital examination infrastructure, student support and institutional growth.
+    </p>
+    <a href="mailto:n1nathaniel971@gmail.com?subject=IFB%20Donation%20Enquiry" class="text-link">Enquire about supporting IFB <span>→</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">INSTITUTE OF BOARD</div>
+        <p class="footer-description">
+          An independent educational institution focused on academic learning,
+          curriculum development, assessment and student development.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Institute</h4>
+        <a href="#about">About IFB</a>
+        <a href="#academics">Academics</a>
+        <a href="#courses">Courses</a>
+        <a href="#inspire">Inspire Creativity</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Academic</h4>
+        <a href="#examinations">Examinations</a>
+        <a href="#learning">Digital Learning</a>
+        <a href="#documents">Documents</a>
+        <a href="resources.html">Resources</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Information</h4>
+        <a href="apply.html">Admissions</a>
+        <a href="#donations">Donations</a>
+        <a href="mailto:n1nathaniel971@gmail.com">Contact</a>
+        <a href="#" id="footerPortalButton">Student Portal</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="currentYear"></span> Institute of Board. All rights reserved.</p>
+      <p>Independent educational institution. IFB does not currently claim accredited qualification status.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+  <div class="login-modal">
+    <button class="modal-close" id="modalClose" aria-label="Close login">×</button>
+    <h2 id="loginHeading">Student Portal</h2>
+    <p>Sign in using your registered IFB account to access your student portal.</p>
+
+    <form id="loginForm">
+      <div class="form-field">
+        <label for="loginEmail">EMAIL ADDRESS</label>
+        <input id="loginEmail" type="email" autocomplete="username" required placeholder="Enter your email address">
+      </div>
+
+      <div class="form-field">
+        <label for="loginPassword">PASSWORD</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password">
+      </div>
+
+      <button class="login-submit" id="loginSubmit" type="submit">SIGN IN</button>
+      <div class="login-message" id="loginMessage" role="status"></div>
+    </form>
+
+    <p class="login-help">Access is restricted to registered IFB users. If you cannot access your account, contact the Institute.</p>
+  </div>
+</div>
+
+<div class="account-status" id="accountStatus">
+  <span class="account-dot"></span>
+  <div>
+    <div class="account-name" id="accountName"></div>
+    <div class="account-role" id="accountRole"></div>
+  </div>
+  <button class="account-logout" id="logoutButton">SIGN OUT</button>
+</div>
+
+<script>
+/* -----------------------------------------
+   BASIC WEBSITE INTERACTIONS
+----------------------------------------- */
+
+const header = document.getElementById("siteHeader");
+
+function updateHeader() {
+  header.classList.toggle("scrolled", window.scrollY > 35);
+}
+
+window.addEventListener("scroll", updateHeader);
+updateHeader();
+
+const menuButton = document.getElementById("menuButton");
+const menuDrawer = document.getElementById("menuDrawer");
+const menuOverlay = document.getElementById("menuOverlay");
+const drawerClose = document.getElementById("drawerClose");
+
+function openMenu() {
+  menuDrawer.classList.add("open");
+  menuOverlay.classList.add("open");
+  menuButton.classList.add("active");
+  menuButton.setAttribute("aria-expanded", "true");
+  menuDrawer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("menu-open");
+}
+
+function closeMenu() {
+  menuDrawer.classList.remove("open");
+  menuOverlay.classList.remove("open");
+  menuButton.classList.remove("active");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuDrawer.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("menu-open");
+}
+
+menuButton.addEventListener("click", () => {
+  menuDrawer.classList.contains("open") ? closeMenu() : openMenu();
+});
+
+drawerClose.addEventListener("click", closeMenu);
+menuOverlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".drawer-nav a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+/* -----------------------------------------
+   HERO CAROUSEL
+----------------------------------------- */
+
+const slides = [...document.querySelectorAll(".hero-slide")];
+const eyebrow = document.getElementById("heroEyebrow");
+const title = document.getElementById("heroTitle");
+const description = document.getElementById("heroDescription");
+const slideCurrent = document.getElementById("slideCurrent");
+const progressFill = document.getElementById("progressFill");
+
+let currentSlide = 0;
+let carouselTimer;
+let progressTimer;
+const slideDuration = 6500;
+
+function showSlide(index) {
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === currentSlide);
+  });
+
+  const active = slides[currentSlide];
+
+  eyebrow.textContent = active.dataset.eyebrow;
+  title.innerHTML = active.dataset.title;
+  description.textContent = active.dataset.description;
+  slideCurrent.textContent = String(currentSlide + 1).padStart(2, "0");
+
+  startProgress();
+}
+
+function startProgress() {
+  clearInterval(progressTimer);
+  progressFill.style.transition = "none";
+  progressFill.style.width = "0%";
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      progressFill.style.transition = `width ${slideDuration}ms linear`;
+      progressFill.style.width = "100%";
+    });
+  });
+}
+
+function nextSlide() {
+  showSlide(currentSlide + 1);
+}
+
+function previousSlide() {
+  showSlide(currentSlide - 1);
+}
+
+function restartCarousel() {
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(nextSlide, slideDuration);
+}
+
+document.getElementById("nextSlide").addEventListener("click", () => {
+  nextSlide();
+  restartCarousel();
+});
+
+document.getElementById("previousSlide").addEventListener("click", () => {
+  previousSlide();
+  restartCarousel();
+});
+
+showSlide(0);
+restartCarousel();
+
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+/* -----------------------------------------
+   FIREBASE CONFIGURATION
+----------------------------------------- */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA6HO7n6wCZEeCgKxJLjB-MjL0ZFGR7svU",
+  authDomain: "nyldevcourses.firebaseapp.com",
+  projectId: "nyldevcourses",
+  storageBucket: "nyldevcourses.firebasestorage.app",
+  messagingSenderId: "16687006873",
+  appId: "1:16687006873:web:b7d66ad1024ccd92722408",
+  measurementId: "G-DD9DQKKJF0"
+};
+
+/* -----------------------------------------
+   FIREBASE AUTHENTICATION AND FIRESTORE
+----------------------------------------- */
+
+import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js")
+.then(async ({ initializeApp }) => {
+
+  const [
+    { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut },
+    { getFirestore, doc, getDoc }
+  ] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js")
+  ]);
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const loginModal = document.getElementById("loginModal");
+  const loginForm = document.getElementById("loginForm");
+  const loginMessage = document.getElementById("loginMessage");
+  const loginSubmit = document.getElementById("loginSubmit");
+  const accountStatus = document.getElementById("accountStatus");
+  const accountName = document.getElementById("accountName");
+  const accountRole = document.getElementById("accountRole");
+  const portalButton = document.getElementById("portalButton");
+
+  let currentUser = null;
+  let currentProfile = null;
+
+  function openLogin() {
+    loginMessage.textContent = "";
+    loginMessage.className = "login-message";
+    loginModal.classList.add("open");
+    document.getElementById("loginEmail").focus();
+  }
+
+  function closeLogin() {
+    loginModal.classList.remove("open");
+  }
+
+  function openStudentPortal() {
+    if (currentUser) {
+      window.location.href = "dashboard.html";
+    } else {
+      openLogin();
+    }
+  }
+
+  [
+    "portalButton",
+    "drawerPortalButton",
+    "footerPortalButton"
+  ].forEach(id => {
+    document.getElementById(id).addEventListener("click", event => {
+      event.preventDefault();
+      closeMenu();
+      openStudentPortal();
+    });
+  });
+
+  document.getElementById("modalClose").addEventListener("click", closeLogin);
+
+  loginModal.addEventListener("click", event => {
+    if (event.target === loginModal) closeLogin();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeLogin();
+      closeMenu();
+    }
+  });
+
+  /* Retrieve the authenticated user's Firestore profile. */
+
+  async function getUserProfile(user) {
+    try {
+      const profileRef = doc(db, "users", user.uid);
+      const profileSnapshot = await getDoc(profileRef);
+
+      if (!profileSnapshot.exists()) {
+        return null;
+      }
+
+      return profileSnapshot.data();
+
+    } catch (error) {
+      console.error("Profile retrieval error:", error);
+      return null;
+    }
+  }
+
+  /* Authentication state is restored automatically by Firebase. */
+
+  onAuthStateChanged(auth, async user => {
+    currentUser = user;
+    currentProfile = null;
+
+    if (!user) {
+      accountStatus.classList.remove("visible");
+      portalButton.textContent = "STUDENT PORTAL";
+      return;
+    }
+
+    currentProfile = await getUserProfile(user);
+
+    const displayName =
+      currentProfile?.fullName ||
+      currentProfile?.name ||
+      currentProfile?.displayName ||
+      user.displayName ||
+      user.email ||
+      "IFB User";
+
+    const role = currentProfile?.role || "Registered user";
+
+    accountName.textContent = displayName;
+    accountRole.textContent = role;
+    accountStatus.classList.add("visible");
+
+    portalButton.textContent = "MY PORTAL";
+  });
+
+  /* Sign-in */
+
+  loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    loginSubmit.disabled = true;
+    loginSubmit.textContent = "SIGNING IN...";
+    loginMessage.textContent = "";
+    loginMessage.className = "login-message";
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+
+      loginMessage.textContent = "Authentication successful. Opening your portal...";
+      loginMessage.classList.add("success");
+
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 700);
+
+    } catch (error) {
+      console.error("Firebase sign-in error:", error);
+
+      const messages = {
+        "auth/invalid-credential": "The email address or password is incorrect.",
+        "auth/user-not-found": "No account was found with these credentials.",
+        "auth/wrong-password": "The password is incorrect.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/too-many-requests": "Too many attempts. Please try again later.",
+        "auth/network-request-failed": "Network error. Check your internet connection.",
+        "auth/user-disabled": "This account has been disabled. Contact the Institute."
+      };
+
+      loginMessage.textContent =
+        messages[error.code] || "Unable to sign in. Please try again or contact the Institute.";
+
+    } finally {
+      loginSubmit.disabled = false;
+      loginSubmit.textContent = "SIGN IN";
+    }
+  });
+
+  /* Sign-out */
+
+  document.getElementById("logoutButton").addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+      accountStatus.classList.remove("visible");
+      portalButton.textContent = "STUDENT PORTAL";
+    } catch (error) {
+      console.error("Sign-out error:", error);
+      alert("Unable to sign out. Please try again.");
+    }
+  });
+
+})
+.catch(error => {
+  console.error("Firebase initialisation failed:", error);
+
+  const message = document.getElementById("loginMessage");
+  if (message) {
+    message.textContent = "The authentication service is currently unavailable.";
+  }
+
+  /* The public homepage remains usable if Firebase is unavailable. */
+});
+</script>
+
+</body>
+</html>
