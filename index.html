@@ -33,6 +33,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: var(--body);
       color: var(--ink);
@@ -41,6 +45,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     a {
@@ -53,6 +58,31 @@
       cursor: pointer;
     }
 
+    /* FIX: visible keyboard focus */
+    :focus-visible {
+      outline: 3px solid var(--maroon);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      background: var(--maroon);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 0 0 8px 8px;
+      font-weight: 700;
+      font-size: 13px;
+      z-index: 100;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: none;
+    }
+
     .container {
       width: min(1080px, 90%);
       margin: 0 auto;
@@ -60,13 +90,14 @@
 
     /* HEADER */
     header {
-      height: 82px;
+      min-height: 82px;
       background: var(--white);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       position: relative;
       z-index: 20;
+      padding: 12px 0;
     }
 
     .header-inner {
@@ -74,12 +105,14 @@
       justify-content: space-between;
       align-items: center;
       width: 100%;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 13px;
+      flex-shrink: 0;
     }
 
     .brand-circle {
@@ -127,7 +160,7 @@
       justify-content: center;
       align-items: center;
       gap: 5px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
 
     .menu-button:hover {
@@ -140,6 +173,7 @@
       background: var(--ink);
       border-radius: 4px;
       transition: transform 0.2s, opacity 0.2s;
+      display: block;
     }
 
     .menu-button.active span:nth-child(1) {
@@ -160,6 +194,8 @@
       right: 0;
       top: 56px;
       width: 290px;
+      /* FIX: prevent overflow on small phones */
+      max-width: calc(100vw - 32px);
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -183,7 +219,8 @@
       border-radius: 7px;
     }
 
-    .dropdown a:hover {
+    .dropdown a:hover,
+    .dropdown a[aria-current="page"] {
       background: var(--cream);
       color: var(--maroon);
     }
@@ -234,6 +271,7 @@
       padding: 14px 20px;
       border-radius: 10px;
       margin-bottom: 28px;
+      max-width: 100%;
     }
 
     .logo-badge-circle {
@@ -338,15 +376,34 @@
     .footer-inner span:last-child {
       color: rgba(255, 255, 255, 0.8);
     }
+
+    .footer-link {
+      color: rgba(255,255,255,0.9);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-link:hover {
+      color: #fff;
+    }
+
+    /* FIX: small screens */
+    @media (max-width: 480px) {
+      .brand-name { font-size: 15px; }
+      .brand-sub { letter-spacing: 1.6px; }
+      main { padding: 48px 0; }
+      .logo-badge { padding: 12px 14px; }
+      .logo-badge-title { font-size: 14px; }
+    }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header>
     <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <div class="brand-circle">
+      <a href="index.html" class="brand" aria-label="Institute of Board - Home">
+        <div class="brand-circle" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
             <polygon points="50,15 14,82 86,82" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
           </svg>
@@ -358,31 +415,31 @@
       </a>
 
       <div class="menu-area">
-        <button class="menu-button" id="menuButton" aria-label="Open navigation menu" aria-expanded="false">
+        <button type="button" class="menu-button" id="menuButton" aria-label="Open navigation menu" aria-expanded="false" aria-controls="dropdown" aria-haspopup="true">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
         <nav class="dropdown" id="dropdown" aria-label="Main Menu">
-          <a href="index.html"><span class="dropdown-num">01</span> Home</a>
+          <a href="index.html" aria-current="page"><span class="dropdown-num">01</span> Home</a>
           <a href="about.html"><span class="dropdown-num">02</span> About IFB</a>
           <a href="resources.html"><span class="dropdown-num">03</span> Academic Resources</a>
           <a href="tutoring.html"><span class="dropdown-num">04</span> Tutoring</a>
           <a href="contact.html"><span class="dropdown-num">05</span> Contact</a>
           <div class="dropdown-divider"></div>
-          <a href="/login">Student Login</a>
-          <a href="/register" class="register-link">Student Registration</a>
+          <a href="login.html">Student Login</a>
+          <a href="register.html" class="register-link">Student Registration</a>
         </nav>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <div class="container">
       <div class="hero-box">
         <div class="logo-badge">
-          <div class="logo-badge-circle">
+          <div class="logo-badge-circle" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
               <polygon points="50,15 14,82 86,82" fill="none" stroke="#782029" stroke-width="10" stroke-linejoin="round" />
             </svg>
@@ -400,7 +457,7 @@
         </p>
 
         <div class="actions">
-          <a href="/register" class="btn btn-primary">Student Registration</a>
+          <a href="register.html" class="btn btn-primary">Student Registration</a>
           <a href="resources.html" class="btn btn-secondary">Academic Resources</a>
         </div>
       </div>
@@ -410,7 +467,7 @@
   <footer>
     <div class="container footer-inner">
       <span>© 2026 Institute of Board. All rights reserved.</span>
-      <span>https://ifb-nmaz.onrender.com</span>
+      <span><a class="footer-link" href="https://ifb-nmaz.onrender.com">https://ifb-nmaz.onrender.com</a></span>
     </div>
   </footer>
 
@@ -418,25 +475,43 @@
     const menuButton = document.getElementById("menuButton");
     const dropdown = document.getElementById("dropdown");
 
+    function closeMenu(returnFocus = false) {
+      dropdown.classList.remove("open");
+      menuButton.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      if (returnFocus) menuButton.focus();
+    }
+
+    function openMenu() {
+      dropdown.classList.add("open");
+      menuButton.classList.add("active");
+      menuButton.setAttribute("aria-expanded", "true");
+      menuButton.setAttribute("aria-label", "Close navigation menu");
+    }
+
     menuButton.addEventListener("click", function () {
-      const isOpen = dropdown.classList.toggle("open");
-      menuButton.classList.toggle("active", isOpen);
-      menuButton.setAttribute("aria-expanded", isOpen);
+      const isOpen = dropdown.classList.contains("open");
+      if (isOpen) closeMenu();
+      else openMenu();
+    });
+
+    // FIX: close when a link inside is clicked
+    dropdown.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMenu();
     });
 
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".menu-area")) {
-        dropdown.classList.remove("open");
-        menuButton.classList.remove("active");
-        menuButton.setAttribute("aria-expanded", "false");
+        closeMenu();
       }
     });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
-        dropdown.classList.remove("open");
-        menuButton.classList.remove("active");
-        menuButton.setAttribute("aria-expanded", "false");
+        if (dropdown.classList.contains("open")) {
+          closeMenu(true);
+        }
       }
     });
   </script>
